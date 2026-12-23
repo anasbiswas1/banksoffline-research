@@ -135,3 +135,23 @@ twenty-four required and adds two the rulebooks do not require (new-payee holds 
 Module src/coverage.py; outputs case/coverage_stage_depth.csv, case/coverage_chains.csv,
 case/coverage_adoption_curve.csv and reports/03_coverage.json. Module map now: config, evidence, regulation, ranking,
 figures, detector, traffic, evaluate, coverage.
+
+## Amendment 10 (notebook 04): result and framework figures, and the record brought up to date
+
+Plan v3 section 10 listed four result figures (marker mechanism, detector result, coverage model, example link graph).
+The set drawn here is: F4 detector results (precision and recall of the three linking methods, and the real customers
+each wrongly blocks), F5 marker length (customer cost and precision against marker length), F6 framework architecture
+(the web-facing stack in five trust zones with each control placed where it acts), F7 coverage model (control by stage
+with single-control stages boxed, and coverage as controls are adopted) and F8 marker mechanism (marks issued per
+session, reuse by a second session, the lookup, and the linked group blocked while everyone else stays online). The
+example link graph is folded into F8, and the architecture figure is added.
+
+F3 is redrawn with whole-number ticks on the element-count axis; nothing else in it changes. fig_regulation now also
+accepts tables read back from CSV, where an empty cell is read as a missing value.
+
+docs/plan_v3.md is added (the plan that notebooks 02 to 04 follow) and README.md is corrected: the repository holds no
+deliberately weak target and no attack tooling; the detector is measured on generated request logs.
+
+Outputs: figures/F3_guideline_map.png, F4_detector_results.png, F5_marker_length.png, F6_framework_architecture.png,
+F7_coverage_model.png and F8_marker_mechanism.png, all at 600 dpi; reports/04_figures.json (pixel size, dpi and printed
+size of each). Module map unchanged.

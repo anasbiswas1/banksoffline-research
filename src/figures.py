@@ -1,5 +1,6 @@
-"""Case-study figures: F1 incident timeline, F2 attack stages with the controls that act on them, F3 controls against
-Bangladesh Bank's Guideline on ICT Security v4.0. All saved at 600 dpi with the paper's own names."""
+"""Paper figures. Case study: F1 incident timeline, F2 attack stages with the controls that act on them, F3 controls
+against Bangladesh Bank's two security rulebooks. Results and framework: F4 detector results, F5 marker length,
+F6 framework architecture, F7 coverage model, F8 marker mechanism. All saved at 600 dpi with the paper's own names."""
 from __future__ import annotations
 
 import textwrap
@@ -12,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch, Rectangle  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 DPI = 600
 WIDTH = 7.2  # inches, double-column width
@@ -184,7 +186,7 @@ def fig_regulation(clauses, elements, controls, out: Path) -> Path:
     from regulation import STATUSES, section_key
 
     def keys(cell):
-        return [x.strip() for x in str(cell).split(";") if x.strip()]
+        return [x.strip() for x in str(cell).split(";") if x.strip() and x.strip() != "nan"]
 
     secs = sorted({k for r in elements.requires for k in keys(r)}, key=section_key)
     n_ict = sum(1 for k in secs if k.startswith("ICT"))
@@ -236,10 +238,288 @@ def fig_regulation(clauses, elements, controls, out: Path) -> Path:
     bx.set_xlabel("Elements of each control", fontsize=6.5)
     bx.tick_params(axis="y", left=False, labelleft=False)
     bx.tick_params(axis="x", labelsize=6.2, length=2)
+    bx.xaxis.set_major_locator(MaxNLocator(integer=True))
     for sp in ("top", "right", "left"):
         bx.spines[sp].set_visible(False)
     bx.set_title("(b) What the two documents cover", fontsize=7.2, loc="left", pad=24)
     handles = [Patch(fc=STATUS_STYLE[s][0], label=STATUS_STYLE[s][1]) for s in present]
     bx.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.05, -0.2), ncol=1, frameon=False, fontsize=6.4,
               handlelength=1.4)
+    return _save(fig, out)
+
+
+# --- Result and framework figures (notebook 04) ---------------------------------------------------------------------
+
+METHODS = {"marker": ("Marked breadcrumbs (D8)", "#1F4E79"),
+           "ip": ("Shared-address linking", "#C98A00"),
+           "similarity": ("Behavioural-similarity linking", "#8C8C8C")}
+METRIC_COLOR = {"precision": "#1F4E79", "recall": "#4A86C5"}
+ZONE = {"edge": "#DCE9F5", "web": "#D6EFEC", "app": "#FCEFD3", "data": "#EAE6F2", "core": "#E7E6E6"}
+
+
+def fig_detector(main, out: Path) -> Path:
+    """F4. Precision and recall of the three linking methods, and the customers each wrongly blocks."""
+    order = ["marker", "ip", "similarity"]
+    m = main.set_index("mode").loc[order]
+    labels = ["\n".join(textwrap.wrap(METHODS[k][0], 16, break_long_words=False)) for k in order]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDTH, 2.7), gridspec_kw={"width_ratios": [1.55, 1.0], "wspace": 0.3})
+    x = range(len(order))
+    for off, metric in [(-0.2, "precision"), (0.2, "recall")]:
+        vals = [m.loc[k, metric] for k in order]
+        bars = ax.bar([i + off for i in x], vals, width=0.38, color=METRIC_COLOR[metric],
+                      edgecolor="white", linewidth=0.5, label=metric.capitalize())
+        for i, v in zip(x, vals):
+            ax.text(i + off, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=6.0, color="#1A1A1A")
+    ax.set_ylim(0, 1.08)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(labels, fontsize=6.4)
+    ax.set_ylabel("Score (pairwise)", fontsize=6.8)
+    ax.set_title("(a) Precision and recall", fontsize=7.4, loc="left", pad=6)
+    ax.legend(frameon=False, fontsize=6.6, loc="upper right", handlelength=1.2)
+    ax.tick_params(length=2)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    costs = [int(m.loc[k, "customer_cost"]) for k in order]
+    cbars = bx.bar(list(x), costs, width=0.6, color=[METHODS[k][1] for k in order], edgecolor="white", linewidth=0.5)
+    for i, v in zip(x, costs):
+        bx.text(i, v + max(costs) * 0.02 + 1, str(v), ha="center", va="bottom", fontsize=6.4, color="#1A1A1A")
+    bx.set_ylim(0, max(costs) * 1.18)
+    bx.set_xticks(list(x))
+    bx.set_xticklabels(labels, fontsize=6.4)
+    bx.set_ylabel("Real customers wrongly blocked", fontsize=6.8)
+    bx.set_title("(b) Cost to real customers", fontsize=7.4, loc="left", pad=6)
+    bx.tick_params(length=2)
+    for sp in ("top", "right"):
+        bx.spines[sp].set_visible(False)
+    return _save(fig, out)
+
+
+def fig_marker_sweep(sweep, out: Path) -> Path:
+    """F5. How long a marker must be: customer cost falls to zero as markers lengthen, with precision rising to one."""
+    s = sweep.sort_values("marker_bits").reset_index(drop=True)
+    x = range(len(s))
+    fig, ax = plt.subplots(figsize=(WIDTH * 0.62, 2.7))
+    fig.subplots_adjust(left=0.12, right=0.86, top=0.9, bottom=0.16)
+    ax.bar(list(x), s["customer_cost"], width=0.6, color="#C98A00", edgecolor="white", linewidth=0.5,
+           label="Customers wrongly blocked")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels([str(int(b)) for b in s["marker_bits"]], fontsize=6.6)
+    ax.set_xlabel("Marker length (bits)", fontsize=6.8)
+    ax.set_ylabel("Real customers wrongly blocked", fontsize=6.8, color="#8C5A00")
+    ax.tick_params(axis="y", labelcolor="#8C5A00", length=2)
+    ax.tick_params(axis="x", length=2)
+    for sp in ("top",):
+        ax.spines[sp].set_visible(False)
+    rx = ax.twinx()
+    rx.plot(list(x), s["precision"], color="#1F4E79", marker="o", markersize=3.2, lw=1.2, label="Precision")
+    rx.set_ylim(0, 1.06)
+    rx.set_ylabel("Precision (pairwise)", fontsize=6.8, color="#1F4E79")
+    rx.tick_params(axis="y", labelcolor="#1F4E79", length=2)
+    for sp in ("top",):
+        rx.spines[sp].set_visible(False)
+    zero = s.index[s["customer_cost"] == 0]
+    if len(zero):
+        j = int(zero[0])
+        ax.axvline(j, color="#595959", lw=0.8, ls=(0, (3, 2)))
+        ax.annotate(f"zero false links\nat {int(s.loc[j, 'marker_bits'])} bits", xy=(j, 0),
+                    xytext=(j + 1.5, max(s['customer_cost']) * 0.2), fontsize=6.2, color="#404040",
+                    ha="center", va="center", arrowprops=dict(arrowstyle="->", color="#595959", lw=0.7))
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = rx.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.4, loc="center right", bbox_to_anchor=(1.0, 0.6),
+              handlelength=1.4)
+    return _save(fig, out)
+
+
+def fig_architecture(controls, out: Path) -> Path:
+    """F6. The bank's web-facing stack in trust zones, with each control placed where it acts."""
+    zones = [("Internet\n(untrusted)", "edge"),
+             ("Web tier\nweb server, website\nfolder, PHP", "web"),
+             ("Application tier\napp logic,\nadmin panels", "app"),
+             ("Secrets and\ndatabase tier", "data"),
+             ("Internal network\ncore banking,\ntransfers", "core")]
+    placed = {0: ["D8"], 1: ["D1", "D3", "D4"], 2: ["D2"], 3: ["D5"], 4: ["D6", "D7"]}
+    cw, gap = 2.3, 0.55
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.1))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    top, bot = 3.1, 0.2
+    for i, (name, key) in enumerate(zones):
+        x = i * (cw + gap)
+        ax.add_patch(FancyBboxPatch((x, bot), cw, top - bot, boxstyle="round,pad=0,rounding_size=0.08",
+                                    fc=ZONE[key], ec="#8C8C8C", lw=0.8))
+        ax.text(x + cw / 2, top - 0.12, name, ha="center", va="top", fontsize=6.9, fontweight="bold",
+                color="#1A1A1A", linespacing=1.2)
+        for j, cid in enumerate(placed[i]):
+            cy = bot + 0.35 + 0.62 * j
+            tested = cid == "D8"
+            ax.add_patch(FancyBboxPatch((x + 0.22, cy), cw - 0.44, 0.5, boxstyle="round,pad=0,rounding_size=0.06",
+                                        fc="white", ec="#404040", lw=0.8, ls=(0, (2, 1.5)) if tested else "-"))
+            nm = CONTROL_NAMES[cid].split(" (")[0]
+            ax.text(x + cw / 2, cy + 0.33, cid, ha="center", va="center", fontsize=6.6, fontweight="bold")
+            ax.text(x + cw / 2, cy + 0.14, "\n".join(textwrap.wrap(nm, 20, break_long_words=False)), ha="center",
+                    va="center", fontsize=5.5, color="#1A1A1A", linespacing=1.0)
+    for i in range(len(zones) - 1):
+        x = i * (cw + gap) + cw
+        ax.add_patch(FancyArrowPatch((x + 0.04, top - 0.55), (x + gap - 0.04, top - 0.55), arrowstyle="-|>",
+                                     mutation_scale=8, color="#595959", lw=0.9))
+    ax.text(0.0, bot - 0.02, "Request flow", fontsize=6.0, color="#595959", va="top")
+    ax.text((len(zones)) * (cw + gap) - gap, bot - 0.02,
+            "D8 shown dashed: the component evaluated in this paper", fontsize=6.0, color="#595959",
+            va="top", ha="right", style="italic")
+    ax.set_xlim(-0.1, len(zones) * (cw + gap) - gap + 0.1)
+    ax.set_ylim(bot - 0.4, top + 0.1)
+    ax.axis("off")
+    return _save(fig, out)
+
+
+def fig_coverage(depth, curve, out: Path) -> Path:
+    """F7. Which control acts on which stage, and how coverage grows as controls are added."""
+    cids = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]
+    stages = list(depth.sort_values("stage")["stage"])
+    acts = {int(r.stage): set(str(r.controls).split(";")) for r in depth.itertuples()}
+    singles = set(depth[depth["single_point"]]["stage"])
+    fig = plt.figure(figsize=(WIDTH, 3.0))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.28)
+    ax = fig.add_subplot(gs[0])
+    nrow, ncol = len(cids), len(stages)
+    for i, cid in enumerate(cids):
+        y = nrow - 1 - i
+        for j, s in enumerate(stages):
+            on = cid in acts.get(int(s), set())
+            ax.add_patch(Rectangle((j, y), 1, 1, fc="white", ec="#D9D9D9", lw=0.5))
+            if on:
+                col = "#1F4E79" if cid != "D8" else "#4A86C5"
+                ax.add_patch(Rectangle((j + 0.1, y + 0.1), 0.8, 0.8, fc=col, ec="none"))
+    for j, s in enumerate(stages):
+        d = int(depth[depth["stage"] == s]["depth"].iloc[0])
+        ax.text(j + 0.5, -0.45, str(d), ha="center", va="center", fontsize=6.4,
+                color="#8C5A00" if int(s) in singles else "#404040",
+                fontweight="bold" if int(s) in singles else "normal")
+        if int(s) in singles:
+            ax.add_patch(Rectangle((j + 0.02, 0.02), 0.96, nrow - 0.04, fc="none", ec="#C98A00", lw=1.1))
+    ax.plot([7, 7], [0, nrow], color="#404040", lw=0.9)
+    ax.text(3.5, nrow + 0.35, "Intrusion chain", ha="center", va="bottom", fontsize=6.6, color="#1A1A1A")
+    ax.text(7.5, nrow + 0.35, "Fraud", ha="center", va="bottom", fontsize=6.6, color="#1A1A1A")
+    ax.set_xlabel("Attack stage. The number under each column counts its controls;\n"
+                  "an amber box marks a stage with only one control.", fontsize=6.0, color="#595959", labelpad=3)
+    ax.set_xlim(0, ncol)
+    ax.set_ylim(-0.8, nrow + 0.9)
+    ax.set_xticks([j + 0.5 for j in range(ncol)])
+    ax.set_xticklabels([f"S{int(s)}" for s in stages], fontsize=6.4)
+    ax.set_yticks([nrow - 1 - i + 0.5 for i in range(nrow)])
+    ax.set_yticklabels(cids, fontsize=6.6)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title("(a) Control coverage by stage", fontsize=7.4, loc="left", pad=16)
+
+    bx = fig.add_subplot(gs[1])
+    steps = list(range(len(curve)))
+    bx.plot(steps, curve["stages_covered"], color="#1F4E79", marker="o", markersize=3.0, lw=1.2,
+            label="Attack stages covered (of 8)")
+    bx.set_ylim(0, 8.6)
+    bx.set_ylabel("Attack stages covered", fontsize=6.8, color="#1F4E79")
+    bx.tick_params(axis="y", labelcolor="#1F4E79", length=2)
+    bx.set_xticks(steps)
+    bx.set_xticklabels(["-"] + list(curve["added"])[1:], fontsize=6.2)
+    bx.set_xlabel("Control added, in adoption order", fontsize=6.8)
+    rx = bx.twinx()
+    rx.plot(steps, curve["required_met"], color="#2A9D8F", marker="s", markersize=3.0, lw=1.2,
+            label="Required rulebook elements met (of 24)")
+    rx.set_ylim(0, 26)
+    rx.set_ylabel("Required elements met", fontsize=6.8, color="#1F7A6F")
+    rx.tick_params(axis="y", labelcolor="#1F7A6F", length=2)
+    d7 = list(curve["added"]).index("D7")
+    bx.axvline(d7, color="#595959", lw=0.8, ls=(0, (3, 2)))
+    bx.text(d7 - 0.15, 1.3, "fraud chain\nbroken from\nhere on", fontsize=6.0, color="#404040", ha="right",
+            va="center", linespacing=1.15)
+    for sp in ("top",):
+        bx.spines[sp].set_visible(False); rx.spines[sp].set_visible(False)
+    h1, l1 = bx.get_legend_handles_labels()
+    h2, l2 = rx.get_legend_handles_labels()
+    bx.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.0, loc="upper center", bbox_to_anchor=(0.5, -0.2),
+              handlelength=1.4)
+    bx.set_title("(b) Coverage as controls are adopted", fontsize=7.4, loc="left", pad=16)
+    return _save(fig, out)
+
+
+def fig_mechanism(out: Path) -> Path:
+    """F8. How marked breadcrumbs link a cooperating group and block only that group."""
+    ben = ("#D6EFEC", "#2A9D8F")
+    hos = ("#FCEFD3", "#C98A00")
+    neu = ("#DCE9F5", "#1F4E79")
+    cw, gap, top = 2.5, 0.32, 3.05
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.75))
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.995, bottom=0.005)
+
+    def box(x, y, w, h, label, style, fs=6.2, dashed=False, bold=False):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.06", fc=style[0],
+                                    ec=style[1], lw=0.9, ls=(0, (2, 1.5)) if dashed else "-"))
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=fs, color="#1A1A1A",
+                fontweight="bold" if bold else "normal", linespacing=1.1)
+
+    def arrow(p, q, label=None, dy=0.1, color="#595959"):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, color=color, lw=0.9))
+        if label:
+            ax.text((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + dy, label, ha="center", va="bottom", fontsize=5.6,
+                    color="#404040", linespacing=1.05)
+
+    titles = ["1. Each session gets\nits own hidden marks", "2. A second session uses a\nmark it was never shown",
+              "3. The bank looks up\nwho was shown the mark", "4. Only the linked\ngroup is blocked"]
+    x0 = [i * (cw + gap) for i in range(4)]
+    for i, t in enumerate(titles):
+        ax.add_patch(FancyBboxPatch((x0[i], 0.0), cw, top, boxstyle="round,pad=0,rounding_size=0.08", fc="#FAFAFA",
+                                    ec="#BFBFBF", lw=0.7))
+        ax.text(x0[i] + cw / 2, top - 0.1, t, ha="center", va="top", fontsize=6.7, fontweight="bold",
+                color="#1F4E79", linespacing=1.15)
+        if i < 3:
+            arrow((x0[i] + cw + 0.03, top / 2), (x0[i + 1] - 0.03, top / 2))
+
+    # panel 1: sessions and their marks
+    rows = [("Customer A", "mark a", ben), ("Session B", "mark b", hos), ("Customer C", "mark c", ben)]
+    for k, (name, mark, st) in enumerate(rows):
+        y = 1.72 - 0.62 * k
+        box(x0[0] + 0.12, y, 1.12, 0.44, name, st)
+        arrow((x0[0] + 1.26, y + 0.22), (x0[0] + 1.52, y + 0.22))
+        box(x0[0] + 1.54, y, 0.84, 0.44, mark, ("white", st[1]), fs=5.9)
+    ax.text(x0[0] + cw / 2, 0.2, "A mark is a page address that does\nnot exist, hidden in the page.",
+            ha="center", va="center", fontsize=5.5, color="#404040", linespacing=1.1)
+
+    # panel 2: reuse by a second session
+    box(x0[1] + 0.14, 1.62, 0.98, 0.44, "Session B", hos)
+    box(x0[1] + 1.38, 1.62, 0.98, 0.44, "Session D", hos)
+    arrow((x0[1] + 1.14, 1.84), (x0[1] + 1.36, 1.84))
+    ax.text(x0[1] + cw / 2, 2.12, "B passes mark b to D", ha="center", va="bottom", fontsize=5.6, color="#404040")
+    box(x0[1] + 0.75, 0.42, 1.0, 0.44, "Bank website", neu)
+    arrow((x0[1] + 1.87, 1.6), (x0[1] + 1.4, 0.9))
+    ax.text(x0[1] + 1.72, 1.22, "D asks for\nmark b", ha="left", va="center", fontsize=5.6, color="#404040",
+            linespacing=1.05)
+
+    # panel 3: owner table and link rule
+    ax.text(x0[2] + cw / 2, 2.24, "Record of marks shown", ha="center", va="center", fontsize=5.9, color="#1A1A1A",
+            fontweight="bold")
+    for k, (mark, who, st) in enumerate([("mark a", "A", ben), ("mark b", "B", hos), ("mark c", "C", ben)]):
+        y = 1.74 - 0.42 * k
+        box(x0[2] + 0.35, y, 0.95, 0.3, mark, ("white", st[1]), fs=5.7)
+        box(x0[2] + 1.36, y, 0.8, 0.3, f"shown to {who}", ("white", "#8C8C8C"), fs=5.7)
+    ax.add_patch(Rectangle((x0[2] + 0.29, 1.265), 1.93, 0.41, fc="none", ec="#C98A00", lw=1.1))
+    ax.text(x0[2] + cw / 2, 0.44, "Mark b was shown to B but\nasked for by D, so B and D\nare linked.",
+            ha="center", va="center", fontsize=5.6, color="#404040", linespacing=1.1)
+
+    # panel 4: selective response
+    ax.add_patch(FancyBboxPatch((x0[3] + 0.14, 1.3), cw - 0.28, 0.98, boxstyle="round,pad=0,rounding_size=0.06",
+                                fc="none", ec="#C98A00", lw=1.0, ls=(0, (3, 2))))
+    box(x0[3] + 0.26, 1.42, 0.92, 0.44, "Session B", hos)
+    box(x0[3] + 1.32, 1.42, 0.92, 0.44, "Session D", hos)
+    ax.plot([x0[3] + 1.18, x0[3] + 1.32], [1.64, 1.64], color="#C98A00", lw=1.2)
+    ax.text(x0[3] + cw / 2, 2.08, "linked group: blocked", ha="center", va="center", fontsize=5.9, color="#8C5A00",
+            fontweight="bold")
+    box(x0[3] + 0.26, 0.5, 0.92, 0.44, "Customer A", ben)
+    box(x0[3] + 1.32, 0.5, 0.92, 0.44, "Customer C", ben)
+    ax.text(x0[3] + cw / 2, 0.22, "everyone else stays online", ha="center", va="center", fontsize=5.9,
+            color="#1F7A6F", fontweight="bold")
+
+    ax.set_xlim(-0.05, x0[3] + cw + 0.05)
+    ax.set_ylim(-0.05, top + 0.05)
+    ax.axis("off")
     return _save(fig, out)

@@ -1,0 +1,82 @@
+{
+  "figures": [
+    {
+      "figure": "F1_incident_timeline.png",
+      "pixels_wide": 4312,
+      "pixels_high": 3998,
+      "dpi": 600.0,
+      "printed_width_in": 7.19,
+      "printed_height_in": 6.66
+    },
+    {
+      "figure": "F2_stages_and_controls.png",
+      "pixels_wide": 4354,
+      "pixels_high": 1818,
+      "dpi": 600.0,
+      "printed_width_in": 7.26,
+      "printed_height_in": 3.03
+    },
+    {
+      "figure": "F3_guideline_map.png",
+      "pixels_wide": 4335,
+      "pixels_high": 2877,
+      "dpi": 600.0,
+      "printed_width_in": 7.23,
+      "printed_height_in": 4.8
+    },
+    {
+      "figure": "F4_detector_results.png",
+      "pixels_wide": 3610,
+      "pixels_high": 1598,
+      "dpi": 600.0,
+      "printed_width_in": 6.02,
+      "printed_height_in": 2.66
+    },
+    {
+      "figure": "F5_marker_length.png",
+      "pixels_wide": 2490,
+      "pixels_high": 1422,
+      "dpi": 600.0,
+      "printed_width_in": 4.15,
+      "printed_height_in": 2.37
+    },
+    {
+      "figure": "F6_framework_architecture.png",
+      "pixels_wide": 4269,
+      "pixels_high": 1858,
+      "dpi": 600.0,
+      "printed_width_in": 7.12,
+      "printed_height_in": 3.1
+    },
+    {
+      "figure": "F7_coverage_model.png",
+      "pixels_wide": 3699,
+      "pixels_high": 2065,
+      "dpi": 600.0,
+      "printed_width_in": 6.17,
+      "printed_height_in": 3.44
+    },
+    {
+      "figure": "F8_marker_mechanism.png",
+      "pixels_wide": 4312,
+      "pixels_high": 1669,
+      "dpi": 600.0,
+      "printed_width_in": 7.19,
+      "printed_height_in": 2.78
+    }
+  ],
+  "written_by_this_notebook": [
+    "F3_guideline_map.png",
+    "F4_detector_results.png",
+    "F5_marker_length.png",
+    "F6_framework_architecture.png",
+    "F7_coverage_model.png",
+    "F8_marker_mechanism.png"
+  ],
+  "inputs": [
+    "reports/02_main.csv",
+    "reports/02_marker_length_sweep.csv",
+    "case/coverage_stage_depth.csv",
+    "case/coverage_adoption_curve.csv"
+  ]
+}
