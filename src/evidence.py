@@ -1,6 +1,6 @@
 """Evidence base for the December 2026 incidents.
 
-Four tables: public sources, dated claims (each with its sources, type and any recorded conflict), the reported
+Four tables: public sources (from 1 October 2026, to cover the October PHP precursors), dated claims (each with its sources, type and any recorded conflict), the reported
 attack stages mapped to MITRE ATT&CK, and the defence controls with the stages each one acts on. Claims are
 paraphrased; victims are not named; indicator file paths from the advisories are not reprinted.
 """
@@ -14,12 +14,13 @@ import pandas as pd
 
 import config
 
-SOURCE_KINDS = {"government_advisory", "press"}
+SOURCE_KINDS = {"government_advisory", "press", "industry"}
 CLAIM_TYPES = {
     "official_advisory",             # the advisory text itself
     "official_advisory_via_press",   # an advisory known only through press reports
     "official_statement_via_press",  # a named official quoted by the press
     "press_report",                  # the press's own reporting
+    "industry_advisory",             # a software vendor's or industry security release
 }
 ATTACK_ID = re.compile(r"^T\d{4}(\.\d{3})?$")
 
@@ -56,6 +57,27 @@ SOURCES = [
     ("S13", "Borneo Bulletin (ANN, The Daily Star)", "Bangladesh banks suspend digital services amid cyberattack "
      "concerns", "2026-12-21",
      "https://borneobulletin.com.bn/bangladesh-banks-suspend-digital-services-amid-cyberattack-concerns/", "press"),
+]
+
+SOURCES += [
+    ("S14", "Docker", "Security Update on PHP2Shell: Impact for Docker Customers", "2026-10-22",
+     "https://docker.com/blog/security-update-on-php2shell-impact-for-docker-customers", "industry"),
+    ("S15", "Bonik Barta", "Several banks' websites shut down in Bangladesh due to global PHP vulnerability", "2026-10-24",
+     "https://en.bonikbarta.com/bangladesh/5OyxGoWryrsEOtqQ", "press"),
+    ("S16", "cryptonews", "Bangladesh banks begin restoring online services after cyberattack fears", "2026-12-22",
+     "https://cryptonews.net/news/security/33932155/", "press"),
+    ("S17", "Prothom Alo", "Nine banks resume limited digital transactions amid cyberattack concerns", "2026-12-23",
+     "https://en.prothomalo.com/business/local/nb00r0d5vq", "press"),
+    ("S18", "SecurityWeek", "PHP Security Updates Resolve Critical Code Execution Vulnerabilities", "2026-12-17",
+     "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/", "press"),
+    ("S19", "Dhaka Tribune", "Digital banking limps back amid lingering cyber fears", "2026-12-22",
+     "https://www.dhakatribune.com/business/banks/428208/digital-banking-limps-back-amid-lingering-cyber", "press"),
+    ("S20", "Business Standard (India)", "Bangladesh banks suspend digital services after AI-driven cyberattacks",
+     "2026-12-23",
+     "https://www.business-standard.com/amp/world-news/bangladesh-banks-suspend-digital-services-after-ai-driven-cyberattacks-126122300662_1.html",
+     "press"),
+    ("S21", "Bangladesh Pratidin", "Cyberattack fears lay bare vulnerabilities in banking sector", "2026-12-22",
+     "https://en.bd-pratidin.com/economy/2026/12/22/75123", "press"),
 ]
 
 # claim_id, event_start, event_end, claim, sources, type, stages, conflicts_with
@@ -138,7 +160,46 @@ CLAIMS = [
     ("C19", "2026-12-21", "2026-12-21",
      "Sonali Bank's managing director said Sonali itself had not been attacked, although other banks had, and that "
      "its SWIFT and internet banking were suspended as a precaution and are being restored step by step.",
-     "S11", "official_statement_via_press", "", ""),
+     "S11;S21", "official_statement_via_press", "", "C25"),
+    ("C20", "2026-10-20", "2026-10-20",
+     "Two critical PHP flaws in how PHP manages request memory, CVE-2026-109618 and CVE-2026-109619 (named PHP2Shell), "
+     "were disclosed; PHP released fixed versions 8.5.12, 8.4.27, 8.3.36 and 8.2.35.",
+     "S14", "industry_advisory", "1", ""),
+    ("C21", "2026-10-22", "2026-10-22",
+     "Bangladesh Bank took its website offline as a precaution over a serious PHP vulnerability and nine other banks "
+     "followed; its spokesperson said no incident had been heard of.",
+     "S15", "press_report", "", ""),
+    ("C22", "2026-11-29", "2026-11-29",
+     "A national alert flagged global vulnerabilities, PHP in particular, and the risk of AI-enabled attacks.",
+     "S16", "official_advisory_via_press", "1", ""),
+    ("C23", "2026-12-03", "2026-12-03",
+     "Islami Bank was reported hit on 3 December, before the other institutions.",
+     "S17", "press_report", "", ""),
+    ("C24", "2026-12-22", "2026-12-22",
+     "Bangladesh Bank disclosed that 14 institutions had come under cyberattack: 12 banks, one financial institution "
+     "and one mobile financial services provider.",
+     "S17", "official_statement_via_press", "", ""),
+    ("C25", "2026-12-15", "2026-12-15",
+     "Sonali Bank was reported hit by a cyberattack on 15 December, after which it restricted digital transactions.",
+     "S17", "press_report", "", "C19"),
+    ("C26", "2026-12-17", "2026-12-17",
+     "PHP's regular security release fixed 15 vulnerabilities across all supported branches, five of them critical, "
+     "including flaws that allow remote code execution.",
+     "S18", "industry_advisory", "1", ""),
+    ("C27", "2026-12-21", "2026-12-22",
+     "Banks began restoring digital services with lower transaction limits: City Bank, BRAC Bank, Eastern Bank and "
+     "United Commercial Bank on 21 December and Dhaka Bank on 22 December; Sonali Bank restored ACH, BEFTN, RTGS, "
+     "NPSB and e-Challan services on 21 December.",
+     "S17;S21", "press_report", "", ""),
+    ("C28", "2026-12-20", "2026-12-23",
+     "Reported counts of banks that suspended or restricted digital services rose as reporting continued: at least 17 "
+     "on 21 December, at least 25 on 22 December and at least 34 on 23 December; outlets count differently.",
+     "S11;S19;S20", "press_report", "", ""),
+    ("C29", "2026-12-21", "2026-12-23",
+     "Bangladesh Bank told lenders to keep suspended services offline until risks were addressed and said online "
+     "services should not resume before a national-level security clearance; the disruption spread to mobile "
+     "financial services.",
+     "S19;S20", "official_statement_via_press", "", ""),
 ]
 
 ATTACK_NAMES = {

@@ -1,0 +1,8 @@
+rank,control_id,name,stages,cost,earliest_stage,stages_acted_on,prevented,score
+1,D2,Login protection,1;6,low,1,2,7,7.0
+2,D1,Patch triage,1,low,1,1,7,7.0
+3,D3,Website folder and web server configuration guard,2;7,low,2,2,6,6.0
+4,D4,Least privilege,3;5,low,3,2,5,5.0
+5,D5,Secrets off the web server,4,medium,4,1,4,2.0
+6,D6,Separation and outbound control,5;6,medium,5,2,3,1.5
+7,D7,Transfer safeguards,8,medium,8,1,1,0.5

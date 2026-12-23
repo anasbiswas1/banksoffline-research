@@ -1,0 +1,6 @@
+stage,claim_id,section,reading
+1,C06,5.11; 6.1,Intrusions through known holes in outdated technology point to patches not applied within the required times.
+1,C04,8.2; 8.3,Weak administrator passwords point to the password and privileged-access rules not being enforced.
+2,C04,5.4,Web shells on internet-facing servers point to servers not hardened to the required baseline.
+7,C04,5.4; 5.17,Changed web server settings went unnoticed long enough to serve gambling pages; change alerts are not required.
+8,C12,11.4,A transfer made without a second factor reaching the customer would conflict with the multi-factor rule for online transactions; the cause is not yet established.

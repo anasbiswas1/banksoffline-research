@@ -1,0 +1,166 @@
+{
+  "evidence": {
+    "sources": 21,
+    "government_advisories": 1,
+    "claims": 29,
+    "claims_by_type": {
+      "industry_advisory": 2,
+      "official_advisory": 2,
+      "official_advisory_via_press": 4,
+      "official_statement_via_press": 6,
+      "press_report": 15
+    },
+    "conflict_pairs": 3,
+    "stages": 8,
+    "controls": 8,
+    "controls_per_stage": {
+      "1": [
+        "D1",
+        "D2",
+        "D8"
+      ],
+      "2": [
+        "D3",
+        "D8"
+      ],
+      "3": [
+        "D4"
+      ],
+      "4": [
+        "D5"
+      ],
+      "5": [
+        "D4",
+        "D6"
+      ],
+      "6": [
+        "D2",
+        "D6"
+      ],
+      "7": [
+        "D3"
+      ],
+      "8": [
+        "D7"
+      ]
+    },
+    "evidence_cutoff": "2026-12-23"
+  },
+  "regulation": {
+    "elements": 27,
+    "by_status": {
+      "required": 19,
+      "optional": 1,
+      "not_found": 7
+    },
+    "sections": 16,
+    "guideline": "Bangladesh Bank, Guideline on ICT Security, version 4.0 (2023)"
+  },
+  "coverage": [
+    {
+      "control_id": "D1",
+      "coverage": "partly required",
+      "required": 3,
+      "optional": 0,
+      "not_found": 1
+    },
+    {
+      "control_id": "D2",
+      "coverage": "partly required",
+      "required": 2,
+      "optional": 1,
+      "not_found": 1
+    },
+    {
+      "control_id": "D3",
+      "coverage": "partly required",
+      "required": 2,
+      "optional": 0,
+      "not_found": 1
+    },
+    {
+      "control_id": "D4",
+      "coverage": "partly required",
+      "required": 3,
+      "optional": 0,
+      "not_found": 1
+    },
+    {
+      "control_id": "D5",
+      "coverage": "partly required",
+      "required": 1,
+      "optional": 0,
+      "not_found": 1
+    },
+    {
+      "control_id": "D6",
+      "coverage": "fully required",
+      "required": 3,
+      "optional": 0,
+      "not_found": 0
+    },
+    {
+      "control_id": "D7",
+      "coverage": "partly required",
+      "required": 3,
+      "optional": 0,
+      "not_found": 1
+    },
+    {
+      "control_id": "D8",
+      "coverage": "partly required",
+      "required": 2,
+      "optional": 0,
+      "not_found": 1
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "control_id": "D2",
+      "prevented": 7,
+      "score": 7.0
+    },
+    {
+      "rank": 2,
+      "control_id": "D1",
+      "prevented": 7,
+      "score": 7.0
+    },
+    {
+      "rank": 3,
+      "control_id": "D3",
+      "prevented": 6,
+      "score": 6.0
+    },
+    {
+      "rank": 4,
+      "control_id": "D4",
+      "prevented": 5,
+      "score": 5.0
+    },
+    {
+      "rank": 5,
+      "control_id": "D5",
+      "prevented": 4,
+      "score": 2.0
+    },
+    {
+      "rank": 6,
+      "control_id": "D6",
+      "prevented": 3,
+      "score": 1.5
+    },
+    {
+      "rank": 7,
+      "control_id": "D7",
+      "prevented": 1,
+      "score": 0.5
+    }
+  ],
+  "figures": [
+    "figures/F1_incident_timeline.png",
+    "figures/F2_stages_and_controls.png",
+    "figures/F3_guideline_map.png"
+  ]
+}

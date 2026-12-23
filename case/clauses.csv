@@ -1,0 +1,17 @@
+section,title,page
+5.4,Server Security Management,26
+5.5,Network Security Management,27
+5.6,Local Area Network/Wide Area Network Management,29
+5.8,Application Security Management,31
+5.9,Database Security Management,31
+5.11,System Upgrade and Patch Management,32
+5.17,Log Management,38
+6.1,Threat and Vulnerability Management,40
+6.2,Vulnerability Assessment and Penetration Testing (VAPT),41
+6.3,Security Incident Management and Monitoring,42
+6.4,Formation of CIRT,43
+8.1,User Identity and Access Management,48
+8.2,Credential Management,48
+8.3,Privileged Access Management,49
+8.5,Input Control,50
+11.4,Internet and App Banking,61

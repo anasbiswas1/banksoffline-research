@@ -26,3 +26,43 @@ gambling content served through changed Nginx and Apache settings). D3 is widene
 "website folder and web server configuration guard": it alerts on changes to files in the website folder and to the
 web server's configuration files. D3 now acts on stages 2 and 7. Bank transfer fraud (the BDBL transfers) is stage 8,
 covered by D7. The evidence check fails if any stage has no control.
+
+## Amendment 3 (notebook 01): plan v2 and notebook numbering
+
+Plan v2 (docs/plan_v2.md, 23 December 2026) replaces plan v1. The spine is the incident reconstruction, the root causes
+and a defence framework tied to Bangladesh Bank's Guideline on ICT Security v4.0; marked breadcrumbs (D8) is one
+component tested in the lab. A CPU case-analysis notebook is inserted as notebook 01, so the lab notebooks move up by
+one: 02 mock target and logging, 03 go/no-go gate, 04 main runs, 05 benign traffic, 06 analysis, 07 result figures.
+
+## Amendment 4 (notebook 01): evidence window and new evidence
+
+The evidence window now runs from 1 October 2026, to take in the October PHP precursors, to a cut-off of
+23 December 2026. Eight sources (S14 to S21) and ten claims (C20 to C29) are added: the PHP2Shell disclosure and fixes,
+the October website shutdowns at Bangladesh Bank and nine banks, the 29 November national alert, the first reported
+hit (Islami Bank, 3 December), Bangladesh Bank's disclosure of 14 institutions attacked, the December PHP security
+release, the staged restoration of services, the rising reported counts of affected banks, and Bangladesh Bank's
+instruction not to resume before clearance. New source kind `industry`; new claim type `industry_advisory`. A third
+conflict is recorded both ways: Sonali Bank reported hit on 15 December (C25) against its managing director saying
+Sonali itself was not attacked (C19, now citing S11 and S21).
+
+## Amendment 5 (notebook 01): regulatory map corrected and made element-level
+
+Plan v2 section 7.4 cited sub-clauses that do not appear in the guideline's table of contents (5.4.1.4, 5.4.3) and gave
+section 5.9 a shortened title. The map now uses only section numbers and titles from the table of contents: 5.4 Server
+Security Management, 5.9 Database Security Management, and 11.4 Internet and App Banking in place of chapter 11 as a
+whole. Each control is split into elements; each element is marked `required`, `optional` (the guideline asks for it
+only "where possible") or `not_found` (absent from the sections listed in `checked`), with a paraphrase of what the
+section asks for and the page where it starts. A `not_found` element is a finding about the sections checked, to be
+confirmed against the full text before the manuscript states it as a gap in the guideline. A short enforcement table
+links reported facts (claims C04, C06, C12) to the section each would breach. Module `src/regulation.py`.
+
+## Amendment 6 (notebook 01): ranking rule
+
+Plan v2 section 7.5 described a score of stages covered per unit of cost with the earliest stage as tie-break. The rule
+is fixed before any lab data as chain prevention per unit of cost: a control that stops stage s prevents every later
+stage of the same chain, so prevented(D) is the longest remaining chain from any stage D acts on, and the score is
+prevented(D) divided by the cost weight (low 1, medium 2). Ties go to the control acting on more stages, then to the
+control id. Only D1 to D7 are ranked; D8 is the method under test and enters the order only from lab measurements.
+Module `src/ranking.py`.
+
+Module map now: `config`, `evidence`, `regulation`, `ranking`, `figures`.
