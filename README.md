@@ -23,13 +23,14 @@ target, no exploitation and no attack tooling, and no real bank, government or t
   server log, figures F9 and F10
 - `07_nist_map` the 31 control elements mapped to the NIST Cybersecurity Framework 2.0; control names D3 and D8
   brought in line with the figures
+- `08_paper_figures` the paper's nine figures redrawn as one set, fig1 to fig9
 
 ## Layout
 - `notebooks/` numbered, independently runnable; each ends with the standard commit cell
 - `src/` shared modules (the module map is in `docs/design_log.md`)
 - `case/` the evidence base: sources, dated claims, stage map, controls, regulation tables, NIST map, coverage tables
 - `reports/` result CSV and JSON files written by the notebook that produced them
-- `figures/` paper figures, 600 dpi
+- `figures/` the paper's figures fig1 to fig9, 600 dpi PNG and vector PDF; F1 to F10 are earlier drawings
 - `docs/` the research plans (`plan_v1.md` to `plan_v3.md`) and the design log of changes made after them
 - `tests/` CPU tests (`python -m pytest -q tests`)
 - `data/`, `external/` gitignored

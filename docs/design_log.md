@@ -279,3 +279,41 @@ Daily and per-transfer limits (nearest); D7 Hold or cooling-off period for newly
 Transaction alerts to the customer (none); D8 Decoy systems that lure attackers into fake environments (nearest). Of
 the 7 elements that the two rulebooks do not require, 4 fit a Subcategory directly, 2 have a nearest one and 1 has
 none; of the 24 that the rulebooks require, 22 fit directly.
+
+## Amendment 14 (notebook 08): the paper's figures redrawn
+
+The paper's figures are redrawn as one set, fig1 to fig9, in one style: numbered colour panels with simple icons and a
+key row for the explanatory figures, and one colour per method for the charts (marked breadcrumbs blue, with a band
+behind its row; shared-address linking orange; similarity linking grey). No result changes: every number, name and date
+in a figure is read from the case tables or from a committed report.
+
+Explanatory figures (src/paper_figures.py). fig1_timeline puts the 29 dated claims on a date axis in lanes (software
+fixes, government alerts and statements, banks and their services, customers' money, and the reported count of banks),
+coloured by how official each claim is; claims that lasted several days are bars, and conflicting claims are marked.
+The lanes are a grouping for the reader and carry no claim of their own. The axis is drawn in two parts, a short one up
+to the day before the first official advisory and a long one from that day on, with a break mark between them, because
+most claims fall in the last two weeks. The bracket (44 days from the public fixes to the first reported hit, 4 days
+after the national alert) is computed from the claims. fig2_framework replaces the two earlier drawings of stages and
+of architecture: the reported stages with the controls that act on each, the five zones of the bank's web-facing
+systems with each control placed where it acts (its rank and cost, the stages it acts on, one square per rulebook
+element), and three totals worked out from the tables. fig4_mechanism shows the four steps of marked breadcrumbs.
+fig5_replay is new and shows how the recorded log becomes a test of the rule, with the assumptions of amendment 12.
+
+Charts (src/paper_charts.py). fig3_guideline_map adds a third panel to the map of sections: the fit of each control's
+elements with the NIST CSF 2.0 (amendment 13). fig6_detector, fig7_recorded, fig8_reuse and fig9_coverage show what
+F4, F10, F9 and F7 showed, from the same reports.
+
+Checks. Each explanatory figure records the pairs of text labels that overlap and the notebook stops if there are
+any. All figures are saved at 600 dpi (PNG) and as vector PDF, in DejaVu Sans. The earlier drawings F1 to F10 stay in
+figures/ as written by notebooks 01 to 06; the paper uses fig1 to fig9.
+
+Paper figure, file and source: Fig. 1 fig1_timeline (case/claims.csv); Fig. 2 fig2_framework (case/stages.csv,
+controls.csv, regulation_elements.csv, control_ranking.csv); Fig. 3 fig3_guideline_map (case/regulation_elements.csv,
+nist_csf_map.csv); Fig. 4 fig4_mechanism (no data); Fig. 5 fig5_replay (reports/06_robustness.json); Fig. 6
+fig6_detector (reports/05_repeat_summary.csv); Fig. 7 fig7_recorded (reports/06_log_replay.csv, 06_log_baselines.csv);
+Fig. 8 fig8_reuse (reports/06_reuse_summary.csv); Fig. 9 fig9_coverage (case/coverage_stage_depth.csv,
+coverage_adoption_curve.csv).
+
+Modules src/paper_figures.py and src/paper_charts.py. Output: reports/08_paper_figures.json (size of each figure,
+its sources and the facts it shows). Module map now: config, evidence, regulation, ranking, figures, detector, traffic,
+evaluate, coverage, repeat, robust, reallog, nistmap, paper_figures, paper_charts.

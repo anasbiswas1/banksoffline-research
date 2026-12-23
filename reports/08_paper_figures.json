@@ -1,0 +1,260 @@
+{
+  "dpi": 600,
+  "font": "DejaVu Sans",
+  "figures": [
+    {
+      "paper_figure": "Fig. 1",
+      "file": "figures/fig1_timeline.png",
+      "pixels": [
+        4320,
+        2688
+      ],
+      "inches_at_600_dpi": [
+        7.2,
+        4.48
+      ],
+      "sources": [
+        "case/claims.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 2",
+      "file": "figures/fig2_framework.png",
+      "pixels": [
+        4320,
+        2904
+      ],
+      "inches_at_600_dpi": [
+        7.2,
+        4.84
+      ],
+      "sources": [
+        "case/stages.csv",
+        "case/controls.csv",
+        "case/regulation_elements.csv",
+        "case/control_ranking.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 3",
+      "file": "figures/fig3_guideline_map.png",
+      "pixels": [
+        4152,
+        2883
+      ],
+      "inches_at_600_dpi": [
+        6.92,
+        4.8
+      ],
+      "sources": [
+        "case/regulation_elements.csv",
+        "case/nist_csf_map.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 4",
+      "file": "figures/fig4_mechanism.png",
+      "pixels": [
+        4320,
+        1830
+      ],
+      "inches_at_600_dpi": [
+        7.2,
+        3.05
+      ],
+      "sources": []
+    },
+    {
+      "paper_figure": "Fig. 5",
+      "file": "figures/fig5_replay.png",
+      "pixels": [
+        4320,
+        1572
+      ],
+      "inches_at_600_dpi": [
+        7.2,
+        2.62
+      ],
+      "sources": [
+        "reports/06_robustness.json"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 6",
+      "file": "figures/fig6_detector.png",
+      "pixels": [
+        4268,
+        1173
+      ],
+      "inches_at_600_dpi": [
+        7.11,
+        1.96
+      ],
+      "sources": [
+        "reports/05_repeat_summary.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 7",
+      "file": "figures/fig7_recorded.png",
+      "pixels": [
+        4268,
+        1287
+      ],
+      "inches_at_600_dpi": [
+        7.11,
+        2.15
+      ],
+      "sources": [
+        "reports/06_log_replay.csv",
+        "reports/06_log_baselines.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 8",
+      "file": "figures/fig8_reuse.png",
+      "pixels": [
+        2645,
+        1514
+      ],
+      "inches_at_600_dpi": [
+        4.41,
+        2.52
+      ],
+      "sources": [
+        "reports/06_reuse_summary.csv"
+      ]
+    },
+    {
+      "paper_figure": "Fig. 9",
+      "file": "figures/fig9_coverage.png",
+      "pixels": [
+        3701,
+        2009
+      ],
+      "inches_at_600_dpi": [
+        6.17,
+        3.35
+      ],
+      "sources": [
+        "case/coverage_stage_depth.csv",
+        "case/coverage_adoption_curve.csv"
+      ]
+    }
+  ],
+  "overlapping_labels": {
+    "fig1_timeline": [],
+    "fig2_framework": [],
+    "fig4_mechanism": [],
+    "fig5_replay": []
+  },
+  "timeline": {
+    "claims": 29,
+    "lanes": {
+      "banks": 13,
+      "count": 1,
+      "fixes": 2,
+      "money": 2,
+      "state": 11
+    },
+    "days_from_fixes_to_first_reported_hit": 44,
+    "days_from_national_alert_to_first_reported_hit": 4,
+    "reported_counts": [
+      [
+        "2026-12-21",
+        17
+      ],
+      [
+        "2026-12-22",
+        25
+      ],
+      [
+        "2026-12-23",
+        34
+      ]
+    ]
+  },
+  "framework": {
+    "stages": 8,
+    "stages_with_a_control": 8,
+    "first_low_cost": [
+      "D2",
+      "D1",
+      "D3",
+      "D4"
+    ],
+    "stages_by_first_low_cost": 6,
+    "elements": 31,
+    "elements_required": 24
+  },
+  "controls_by_stage": {
+    "1": [
+      "D1",
+      "D2",
+      "D8"
+    ],
+    "2": [
+      "D3",
+      "D8"
+    ],
+    "3": [
+      "D4"
+    ],
+    "4": [
+      "D5"
+    ],
+    "5": [
+      "D4",
+      "D6"
+    ],
+    "6": [
+      "D2",
+      "D6"
+    ],
+    "7": [
+      "D3"
+    ],
+    "8": [
+      "D7"
+    ]
+  },
+  "controls_by_zone": {
+    "Internet": [
+      "D8"
+    ],
+    "Web tier": [
+      "D1",
+      "D3",
+      "D4"
+    ],
+    "Application tier": [
+      "D2"
+    ],
+    "Secrets and data": [
+      "D5"
+    ],
+    "Internal network": [
+      "D6",
+      "D7"
+    ]
+  },
+  "replay": {
+    "pairs_added_per_day": 25,
+    "groups_of_five_added_per_day": 8,
+    "requests": 10365152,
+    "sessions": 357825,
+    "answered_not_found": 105011
+  },
+  "earlier_drawings_kept": [
+    "F10_recorded_traffic.png",
+    "F1_incident_timeline.png",
+    "F2_stages_and_controls.png",
+    "F3_guideline_map.png",
+    "F4_detector_results.png",
+    "F5_marker_length.png",
+    "F6_framework_architecture.png",
+    "F7_coverage_model.png",
+    "F8_marker_mechanism.png",
+    "F9_partial_reuse.png"
+  ]
+}
