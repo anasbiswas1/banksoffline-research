@@ -1,0 +1,9 @@
+stage,name,chain,controls,depth,single_point,uncovered,techniques,n_techniques
+1,Initial access and reconnaissance,intrusion,D1;D2;D8,3,False,False,T1190;T1078;T1110,3
+2,Code execution and webshells,intrusion,D3;D8,2,False,False,T1505.003;T1059,2
+3,Privilege escalation,intrusion,D4,1,True,False,T1068;T1136,2
+4,Credential and information collection,intrusion,D5,1,True,False,T1003.008;T1552.001,2
+5,Persistence and command channel,intrusion,D4;D6,2,False,False,T1098.004;T1053.003;T1556.003;T1543.002;T1572,5
+6,Internal reconnaissance and lateral movement,intrusion,D2;D6,2,False,False,T1110.003;T1046;T1557.001,3
+7,Data access and infrastructure manipulation,intrusion,D3,1,True,False,T1005;T1491.002,2
+8,Bank transfer fraud,fraud,D7,1,True,False,,0

@@ -1,0 +1,31 @@
+{
+  "stages_total": 8,
+  "stages_covered": 8,
+  "min_depth": 1,
+  "single_point_stages": [
+    3,
+    4,
+    7,
+    8
+  ],
+  "uncovered_stages": [],
+  "chains_all_broken": true,
+  "fragile_chains": [
+    "fraud"
+  ],
+  "techniques_total": 19,
+  "techniques_covered_full": 19,
+  "required_met_full": 24,
+  "required_total": 24,
+  "regulatory": {
+    "elements_total": 31,
+    "required": 24,
+    "partly": 5,
+    "not_in_rulebooks": 2,
+    "required_met_by_framework": 24,
+    "beyond_rulebooks": [
+      "D7",
+      "D8"
+    ]
+  }
+}

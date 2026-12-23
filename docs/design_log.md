@@ -115,3 +115,23 @@ Linking by similarity: it blocks hundreds of real customers and catches almost n
 sweep: customer cost is high at 8-bit markers, falls as the markers lengthen, and reaches zero by 24-bit markers, which
 is the false-link bound seen in practice. Outputs: reports/02_main.csv, 02_per_class.csv, 02_marker_length_sweep.csv,
 02_detector_eval.json. Module map now: config, evidence, regulation, ranking, figures, detector, traffic, evaluate.
+
+## Amendment 9 (notebook 03): coverage model of the defence framework
+
+Plan v3's coverage notebook reads the reconstructed stages and the eight controls and measures the framework at three
+levels, all from the recorded case tables with no attack run. Stage level: how many controls act on each stage (depth),
+marking a stage with one control as a single point of failure. Chain level: a chain is broken when any adopted control
+acts on one of its stages, and the count of such stages is the chain's break points. Technique level: each stage lists
+its reported MITRE ATT&CK techniques, which a control covers by acting on the stage.
+
+All eight stages carry a control, so no stage is left uncovered, but stages 3, 4, 7 and 8 (privilege escalation,
+credential collection, data access and the transfer fraud) rest on a single control each. Both chains are broken by the
+full framework: the intrusion chain is broken at seven points from stage 1, while the fraud chain is broken at one point
+only (D7 at stage 8), so it is the fragile half. The adoption curve adds D1 to D7 in the ranking order and then D8:
+stage coverage reaches all eight only at D7, the fraud chain is broken only when D7 is added, and the required rulebook
+elements met rises to all twenty-four with the full set. Of the thirty-one elements, the framework meets all
+twenty-four required and adds two the rulebooks do not require (new-payee holds under D7 and session linking under D8).
+
+Module src/coverage.py; outputs case/coverage_stage_depth.csv, case/coverage_chains.csv,
+case/coverage_adoption_curve.csv and reports/03_coverage.json. Module map now: config, evidence, regulation, ranking,
+figures, detector, traffic, evaluate, coverage.
