@@ -1,0 +1,4 @@
+mode,precision,recall,f1,customer_cost,groups_isolated,predicted_pairs,true_pairs
+marker,1.0,1.0,1.0,0,33,105,105
+ip,0.0,0.0,0.0,65,6,573,105
+similarity,0.0031,0.0762,0.006,306,66,2552,105

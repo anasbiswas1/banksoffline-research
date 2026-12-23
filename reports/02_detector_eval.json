@@ -1,0 +1,47 @@
+{
+  "seed": 1,
+  "marker_bits": 64,
+  "sessions": 610,
+  "markers_issued": 3660,
+  "marker_detector": {
+    "mode": "marker",
+    "predicted_pairs": 105,
+    "true_pairs": 105,
+    "true_positive_pairs": 105,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "customer_cost": 0,
+    "groups_isolated": 33
+  },
+  "baselines": {
+    "ip": {
+      "mode": "ip",
+      "predicted_pairs": 573,
+      "true_pairs": 105,
+      "true_positive_pairs": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "customer_cost": 65,
+      "groups_isolated": 6
+    },
+    "similarity": {
+      "mode": "similarity",
+      "predicted_pairs": 2552,
+      "true_pairs": 105,
+      "true_positive_pairs": 8,
+      "precision": 0.0031,
+      "recall": 0.0762,
+      "f1": 0.006,
+      "customer_cost": 306,
+      "groups_isolated": 66
+    }
+  },
+  "smallest_bits_with_zero_customer_cost": 24,
+  "outputs": [
+    "reports/02_main.csv",
+    "reports/02_per_class.csv",
+    "reports/02_marker_length_sweep.csv"
+  ]
+}

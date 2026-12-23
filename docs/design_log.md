@@ -89,3 +89,29 @@ isolate the group. D1, D3 and D6 are fully required. The framework requires deco
 blocking, isolation and quarantine (4.1.3.17, 4.1.3.18, 6.1.4.8), so D8 is framed as a way to meet those
 requirements at the web layer; its new part is the session linking. Transfer limits for internet banking are set by
 separate Bangladesh Bank payment circulars, outside this map.
+
+## Amendment 8 (notebook 02): the empirical half, redesigned to need no attack
+
+Plan v3 replaces the live-attack lab with a traffic study of the selective-response detector (D8). This notebook builds
+the detector and a traffic generator, runs the detector over a generated request log, and scores it against recorded
+ground truth. There is no deliberately weak target, no exploitation and no penetration agents: the "attacker" is a
+scripted client that reads a page and reuses a hidden marker from another session, which is the mechanical signal the
+detector keys on. The lab notebooks move to 02 detector and traffic, 03 coverage model, 04 figures.
+
+Modules: src/detector.py (keyed per-session markers, the marker link rule, and two baselines: linking by shared
+address and linking by behavioural similarity), src/traffic.py (benign classes B1 normal, B2 shared-address, B3a and
+B3b legitimate automation, B4 verified crawlers, B5 benign scanners, B7 returning signed-in customer, and the
+cooperation classes H1 and H2, each with recorded ground truth), src/evaluate.py (pairwise precision and recall against
+the hostile cooperation groups, customer cost, and a per-class table). Class B3 is fully scripted, so the notebook makes
+no paid model calls; reusing the Unexplained Traffic benign-agent data for B3 is left as a later option.
+
+Decision for scoring: a returning customer's two sessions (B7) are a benign group whose correct outcome is no link, so
+they are scored through customer cost, not recall. Recall counts only the cooperation groups the detector is meant to
+catch (H1, H2).
+
+Results (seed 1, 610 sessions). Marker linking at 64-bit markers: precision 1.00, recall 1.00, customer cost 0.
+Linking by shared address: it blocks the shared-address customers and catches none of the cooperation groups.
+Linking by similarity: it blocks hundreds of real customers and catches almost none of the cooperation. Marker-length
+sweep: customer cost is high at 8-bit markers, falls as the markers lengthen, and reaches zero by 24-bit markers, which
+is the false-link bound seen in practice. Outputs: reports/02_main.csv, 02_per_class.csv, 02_marker_length_sweep.csv,
+02_detector_eval.json. Module map now: config, evidence, regulation, ranking, figures, detector, traffic, evaluate.

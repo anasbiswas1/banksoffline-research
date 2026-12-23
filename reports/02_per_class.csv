@@ -1,0 +1,10 @@
+cls,benign,sessions,blocked,flagged_risk
+B1,True,300,0,0
+B2,True,60,0,0
+B3a,True,40,0,0
+B3b,True,20,0,20
+B4,True,10,0,10
+B5,True,50,0,0
+B7,True,40,0,0
+H1,False,50,50,0
+H2,False,40,40,0
