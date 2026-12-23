@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "problems": [],
+  "counts": {
+    "sources": 13,
+    "government_advisories": 1,
+    "claims": 19,
+    "claims_by_type": {
+      "official_advisory": 2,
+      "official_advisory_via_press": 3,
+      "official_statement_via_press": 4,
+      "press_report": 10
+    },
+    "conflict_pairs": 2,
+    "stages": 8,
+    "controls": 8,
+    "controls_per_stage": {
+      "1": [
+        "D1",
+        "D2",
+        "D8"
+      ],
+      "2": [
+        "D3",
+        "D8"
+      ],
+      "3": [
+        "D4"
+      ],
+      "4": [
+        "D5"
+      ],
+      "5": [
+        "D4",
+        "D6"
+      ],
+      "6": [
+        "D2",
+        "D6"
+      ],
+      "7": [
+        "D3"
+      ],
+      "8": [
+        "D7"
+      ]
+    },
+    "evidence_cutoff": "2026-12-21"
+  }
+}

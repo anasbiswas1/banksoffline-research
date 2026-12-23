@@ -1,0 +1,9 @@
+stage,name,reported_activity,attack_ids
+1,Initial access and reconnaissance,"Automated scanning and exploitation attempts, attempts on administrative interfaces, weak application and service credentials, vulnerable application components",T1190;T1078;T1110
+2,Code execution and webshells,Commands run through vulnerable applications or management interfaces; PHP and JSP webshells,T1505.003;T1059
+3,Privilege escalation,"Local privilege escalation, misconfigured administrative permissions, new accounts with root-level privileges",T1068;T1136
+4,Credential and information collection,"System password files, SSH keys, application environment files, database connection strings, source files",T1003.008;T1552.001
+5,Persistence and command channel,"Unauthorised SSH keys and accounts, cron and systemd entries, modified PAM modules, hidden webshells, custom command and tunnelling tools, mesh VPN connections",T1098.004;T1053.003;T1556.003;T1543.002;T1572
+6,Internal reconnaissance and lateral movement,"SSH password spraying, internal port and service discovery, database probing, credential reuse, NTLM relay",T1110.003;T1046;T1557.001
+7,Data access and infrastructure manipulation,Access to application and database environments; gambling content served through changed Nginx and Apache settings,T1005;T1491.002
+8,Bank transfer fraud,Transfers out of customer accounts without a one-time password reaching the customer (BDBL); cause not established,

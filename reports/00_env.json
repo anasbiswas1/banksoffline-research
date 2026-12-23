@@ -1,0 +1,7 @@
+{
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "pytest": "9.2.0",
+  "evidence_cutoff": "2026-12-21",
+  "git_head": "951d577cb6ca0efe82f38d1c867ddb977bbe2af9"
+}
