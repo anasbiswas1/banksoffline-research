@@ -1,0 +1,21 @@
+subcategory,function,category,outcome_paraphrased,elements,controls
+ID.RA-01,Identify,Risk Assessment,"Weaknesses in assets are found, checked and recorded",2,D1
+ID.RA-06,Identify,Risk Assessment,"Responses to risk are chosen, ranked, planned and tracked",1,D1
+ID.IM-02,Identify,Improvement,Improvements are drawn from security tests and exercises,1,D1
+PR.AA-01,Protect,"Identity Management, Authentication, and Access Control","Identities and credentials of users, services and hardware are managed",4,D2; D4; D5
+PR.AA-03,Protect,"Identity Management, Authentication, and Access Control","Users, services and hardware are authenticated",4,D2; D7
+PR.AA-05,Protect,"Identity Management, Authentication, and Access Control","Access rights are set by policy, enforced and reviewed, with least privilege and separation of duties",6,D4; D5; D7
+PR.DS-01,Protect,Data Security,Stored data is protected,1,D5
+PR.PS-01,Protect,Platform Security,Configuration management is set up and applied,1,D3
+PR.PS-02,Protect,Platform Security,"Software is maintained, replaced and removed in line with risk",1,D1
+PR.PS-04,Protect,Platform Security,Log records are produced and made available for monitoring,2,D3; D7
+PR.IR-01,Protect,Technology Infrastructure Resilience,Networks and environments are protected from unauthorised logical access and use,4,D1; D6
+PR.IR-03,Protect,Technology Infrastructure Resilience,Mechanisms keep services resilient in normal and adverse situations,1,D8
+DE.CM-01,Detect,Continuous Monitoring,Networks and network services are monitored for adverse events,3,D6; D8
+DE.CM-03,Detect,Continuous Monitoring,Activity of personnel and use of technology are monitored for adverse events,2,D2; D4
+DE.CM-09,Detect,Continuous Monitoring,"Hardware, software, runtime environments and their data are monitored for adverse events",3,D3; D4; D7
+DE.AE-02,Detect,Adverse Event Analysis,Possible adverse events are analysed to understand the activity linked to them,1,D8
+DE.AE-03,Detect,Adverse Event Analysis,Information from several sources is correlated,1,D3
+RS.MA-01,Respond,Incident Management,The incident response plan is carried out once an incident is declared,2,D8
+RS.CO-02,Respond,Incident Response Reporting and Communication,Internal and external stakeholders are told of incidents,1,D8
+RS.MI-01,Respond,Incident Mitigation,Incidents are contained,2,D8

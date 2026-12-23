@@ -242,3 +242,40 @@ False links per day, mean (bound): 16 bits 40543.6 (5.07e+04); 24 bits 793.6 (1.
 (7.77e-05); 64 bits 0.0 (1.19e-09). Marker lengths with no false link on any recorded day: [48, 64]. Linking by shared
 address blocked 10,974 recorded sessions per day (10,180 to 11,842; 15.3% of all recorded sessions) and linked none of
 the added groups; linking by similarity blocked at least 3,930 per day (3,424 to 4,288; 5.5%).
+
+## Amendment 13 (notebook 07): map to the NIST Cybersecurity Framework 2.0, and two control names
+
+The 31 control elements were so far checked only against Bangladesh Bank's two rulebooks. Notebook 07 adds a second,
+international reference: the NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29, 26 February 2024,
+doi:10.6028/NIST.CSWP.29). Its Core lists 106 outcomes, called Subcategories, in 22 Categories under 6 Functions. The
+Core was read from the NIST document on 23 December 2026.
+
+The Core lists outcomes, not measures, so each element is read as one way to reach an outcome, and the map records how
+well a Subcategory fits it (src/nistmap.py). Direct: the element is one way to reach the outcome the Subcategory
+states. Nearest: no Subcategory states this outcome, and the one listed is the closest wider outcome. None: no
+Subcategory is close. Every nearest or none carries a note that says what the Core does and does not state. The map
+is the author's reading at the level of the Subcategory statements; NIST's implementation examples were not used.
+Subcategory texts in the repository are short paraphrases, not quotations.
+
+Naming. Bangladesh Bank's 2026 rulebook is also called a Cybersecurity Framework and its sections are written here as
+"CSF 4.1.2". NIST identifiers keep NIST's own form, for example "PR.PS-02", and the new tables carry "nist" in their
+names, so the two cannot be mixed up. A test guards this.
+
+Control names. D3 and D8 still carried their first names in src/evidence.py ("Website folder and web server
+configuration guard", "Marked breadcrumbs and selective blocking"). They now read "Website and web server guard" and
+"Selective response", the names used in the figures since notebook 04. The notebook rewrites case/controls.csv,
+case/control_ranking.csv and case/regulation_summary.csv and checks that nothing but these two names changed in any
+case table.
+
+Module src/nistmap.py. Outputs: case/nist_csf_map.csv (one row per element: fit, Subcategories, note, and the
+element's status in the two rulebooks), case/nist_csf_subcategories.csv (the Subcategories used, with paraphrase),
+case/nist_csf_summary.csv (one row per control), reports/07_nist_map.json. Module map now: config, evidence,
+regulation, ranking, figures, detector, traffic, evaluate, coverage, repeat, robust, reallog, nistmap.
+
+Results of notebook 07, written by the notebook from its own run. Of the 31 elements, 26 fit a Subcategory directly, 4
+have only a nearest one and 1 has none. They use 20 Subcategories in 11 Categories under 4 Functions (Identify,
+Protect, Detect, Respond). The elements without a direct fit are: D7 Watch for unusual transactions (nearest); D7
+Daily and per-transfer limits (nearest); D7 Hold or cooling-off period for newly added payees (nearest); D7
+Transaction alerts to the customer (none); D8 Decoy systems that lure attackers into fake environments (nearest). Of
+the 7 elements that the two rulebooks do not require, 4 fit a Subcategory directly, 2 have a nearest one and 1 has
+none; of the 24 that the rulebooks require, 22 fit directly.

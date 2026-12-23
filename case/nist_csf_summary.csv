@@ -1,0 +1,9 @@
+control_id,name,elements,direct,nearest,none,subcategories,categories,functions
+D1,Patch triage,4,4,0,0,ID.RA-01; ID.RA-06; ID.IM-02; PR.PS-02; PR.IR-01,ID.RA; ID.IM; PR.PS; PR.IR,Identify; Protect
+D2,Login protection,4,4,0,0,PR.AA-01; PR.AA-03; DE.CM-03,PR.AA; DE.CM,Protect; Detect
+D3,Website and web server guard,3,3,0,0,PR.PS-01; PR.PS-04; DE.CM-09; DE.AE-03,PR.PS; DE.CM; DE.AE,Protect; Detect
+D4,Least privilege,4,4,0,0,PR.AA-01; PR.AA-05; DE.CM-03; DE.CM-09,PR.AA; DE.CM,Protect; Detect
+D5,Secrets off the web server,2,2,0,0,PR.AA-01; PR.AA-05; PR.DS-01,PR.AA; PR.DS,Protect
+D6,Separation and outbound control,3,3,0,0,PR.IR-01; DE.CM-01,PR.IR; DE.CM,Protect; Detect
+D7,Transfer safeguards,6,2,3,1,PR.AA-03; PR.AA-05; PR.PS-04; DE.CM-09,PR.AA; PR.PS; DE.CM,Protect; Detect
+D8,Selective response,5,4,1,0,PR.IR-03; DE.CM-01; DE.AE-02; RS.MA-01; RS.CO-02; RS.MI-01,PR.IR; DE.CM; DE.AE; RS.MA; RS.CO; RS.MI,Protect; Detect; Respond

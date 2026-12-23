@@ -1,0 +1,32 @@
+control_id,element,bangladesh_bank_status,fit,nist_csf_2_0,note
+D1,Patch known holes within a set time,required,direct,PR.PS-02,
+D1,Track new weaknesses and use a stopgap when no patch exists,required,direct,ID.RA-01; ID.RA-06,
+D1,Scan for weaknesses and run penetration tests regularly,required,direct,ID.RA-01; ID.IM-02,
+D1,Web application firewall in front of internet-facing applications,required,direct,PR.IR-01,
+D2,Strong passwords and lock-out after failed logins,required,direct,PR.AA-01; PR.AA-03,
+D2,Strong sign-in for administrators,required,direct,PR.AA-03,
+D2,Two-step login for administrator access,required,direct,PR.AA-03,
+D2,Alert when many failed logins are followed by a success,partly,direct,DE.CM-03,Sign-in attempts are a use of technology that the outcome asks to be watched.
+D3,"Harden web servers: switch off unneeded services, accounts and ports",required,direct,PR.PS-01,
+D3,Keep a central log with event correlation,required,direct,PR.PS-04; DE.AE-03,
+D3,Alert on changes to website files and web server settings,required,direct,DE.CM-09,
+D4,"Access by role, approved, and removed when no longer needed",required,direct,PR.AA-05,
+D4,Least privilege and few privileged accounts,required,direct,PR.AA-05,
+D4,No shared administrator accounts; review of administrator activity,required,direct,PR.AA-01; DE.CM-03,
+D4,"Alert on new accounts, keys, scheduled jobs and services",partly,direct,DE.CM-09,
+D5,"Database access through named accounts and roles, with reviews",required,direct,PR.AA-01; PR.AA-05,
+D5,Keep database passwords and keys out of files the website can read,partly,direct,PR.AA-01; PR.DS-01,The credentials of a service are credentials the outcome asks to be managed.
+D6,Split the network into separate security zones,required,direct,PR.IR-01,
+D6,Send internet traffic only through secure gateways,required,direct,PR.IR-01,
+D6,Firewalls and intrusion detection at critical points,required,direct,PR.IR-01; DE.CM-01,
+D7,Second factor for every online money transfer,required,direct,PR.AA-03,
+D7,Watch for unusual transactions,required,nearest,DE.CM-09,The Core asks for software and its data to be monitored; it does not mention transactions or fraud.
+D7,Maker-checker and audit trails for changes,required,direct,PR.AA-05; PR.PS-04,Maker-checker is separation of duties; the audit trail is a log record.
+D7,Daily and per-transfer limits,partly,nearest,PR.AA-05,A limit bounds what an authorised user may do; the Core names no limit on the value of a transaction.
+D7,Hold or cooling-off period for newly added payees,not_found,nearest,PR.AA-05,A hold delays a newly granted permission; the Core names no waiting period.
+D7,Transaction alerts to the customer,partly,none,,"The Core asks for stakeholders to be told of incidents, not for customers to be told of each transaction."
+D8,Round-the-clock monitoring with an incident response plan,required,direct,DE.CM-01; RS.MA-01,
+D8,An incident response team that reports to the Bangladesh Bank CIRT,required,direct,RS.MA-01; RS.CO-02,
+D8,Decoy systems that lure attackers into fake environments,required,nearest,DE.CM-01,A decoy is a way to find adverse events on the network; the Core does not mention decoys or deception.
+D8,"Quickly block, isolate or quarantine what is compromised",required,direct,RS.MI-01,
+D8,Link cooperating sessions and isolate the group while serving everyone else,not_found,direct,DE.AE-02; RS.MI-01; PR.IR-03,"Linking sessions shows which activity belongs together, blocking the group contains it, and serving everyone else keeps the service up in an adverse situation. The Core states these outcomes and names no mechanism."

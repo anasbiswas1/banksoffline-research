@@ -259,7 +259,7 @@ CONTROLS = [
     ("D2", "Login protection",
      "Two-step login on every admin panel, slow down repeated attempts, alert on many failures followed by a success",
      "1;6", "low"),
-    ("D3", "Website folder and web server configuration guard",
+    ("D3", "Website and web server guard",
      "Alert on any change to files in the website folder or to the web server's configuration files; PHP cannot run "
      "from upload folders; dangerous PHP functions are turned off", "2;7", "low"),
     ("D4", "Least privilege",
@@ -273,7 +273,7 @@ CONTROLS = [
     ("D7", "Transfer safeguards",
      "The server checks the OTP on every transfer, new payees wait before large transfers, each account has a speed "
      "limit", "8", "medium"),
-    ("D8", "Marked breadcrumbs and selective blocking",
+    ("D8", "Selective response",
      "Hidden per-session marks link cooperating agents; the linked group is blocked and every other session stays "
      "online", "1;2", "low"),
 ]
