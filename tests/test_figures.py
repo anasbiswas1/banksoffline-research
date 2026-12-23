@@ -62,3 +62,12 @@ def test_figures_are_saved_at_600_dpi(tmp_path):
     p = figures.fig_mechanism(tmp_path / "f8.png")
     with Image.open(p) as im:
         assert min(im.info["dpi"]) > 599
+
+
+def test_result_figures_accept_repeat_summaries(tmp_path):
+    import repeat
+
+    ms = repeat.summarise_main(repeat.repeat_main([1, 2]))
+    ss = repeat.summarise_sweep(repeat.repeat_sweep([1, 2], bits=(8, 32, 64)))
+    paths = [figures.fig_detector(ms, tmp_path / "f4.png"), figures.fig_marker_sweep(ss, tmp_path / "f5.png")]
+    assert all(p.exists() and p.stat().st_size > 50_000 for p in paths)

@@ -1,0 +1,103 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "marker_bits": 64,
+  "sessions_per_run": 610,
+  "marker": {
+    "seeds": 20,
+    "precision_mean": 1.0,
+    "precision_min": 1.0,
+    "precision_max": 1.0,
+    "recall_mean": 1.0,
+    "recall_min": 1.0,
+    "recall_max": 1.0,
+    "customer_cost_mean": 0.0,
+    "customer_cost_min": 0.0,
+    "customer_cost_max": 0.0
+  },
+  "ip": {
+    "seeds": 20,
+    "precision_mean": 0.0,
+    "precision_min": 0.0,
+    "precision_max": 0.0,
+    "recall_mean": 0.0,
+    "recall_min": 0.0,
+    "recall_max": 0.0,
+    "customer_cost_mean": 62.9,
+    "customer_cost_min": 60.0,
+    "customer_cost_max": 67.0
+  },
+  "similarity": {
+    "seeds": 20,
+    "precision_mean": 0.0063,
+    "precision_min": 0.0012,
+    "precision_max": 0.0165,
+    "recall_mean": 0.1395,
+    "recall_min": 0.019,
+    "recall_max": 0.5429,
+    "customer_cost_mean": 308.35,
+    "customer_cost_min": 286.0,
+    "customer_cost_max": 328.0
+  },
+  "sweep": {
+    "smallest_bits_with_no_false_link_in_any_run": 32,
+    "runs_with_a_false_link_at_24_bits": 2,
+    "highest_customer_cost_at_24_bits": 2
+  },
+  "scale": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scales": [
+      1,
+      4,
+      16
+    ],
+    "largest_sessions": 9760,
+    "false_links_at_32_bits_or_more": 0,
+    "mean_customer_cost_24_bits_largest": 23.2
+  },
+  "bound_64_bits": {
+    "base_requests": 457,
+    "base_markers": 3660,
+    "base": 9.067291188713522e-14,
+    "times_16": 2.3212265443106617e-11,
+    "times_1000": 9.067291188713522e-08
+  },
+  "figures": [
+    "F4_detector_results.png",
+    "F5_marker_length.png"
+  ],
+  "outputs": [
+    "reports/05_repeat_by_seed.csv",
+    "reports/05_repeat_summary.csv",
+    "reports/05_sweep_by_seed.csv",
+    "reports/05_sweep_summary.csv",
+    "reports/05_scale_by_seed.csv",
+    "reports/05_scale_summary.csv"
+  ]
+}

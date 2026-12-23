@@ -155,3 +155,31 @@ deliberately weak target and no attack tooling; the detector is measured on gene
 Outputs: figures/F3_guideline_map.png, F4_detector_results.png, F5_marker_length.png, F6_framework_architecture.png,
 F7_coverage_model.png and F8_marker_mechanism.png, all at 600 dpi; reports/04_figures.json (pixel size, dpi and printed
 size of each). Module map unchanged.
+
+## Amendment 11 (notebook 05): repeat runs and larger traffic
+
+Notebook 02 scored one generated request log (seed 1). This notebook repeats the study so that every headline number
+carries its spread: the three linking methods over 20 seeds at 64-bit markers, the marker-length sweep over the same
+20 seeds, and the marker rule on traffic 1, 4 and 16 times the base mix (5 seeds each).
+
+The false-link bound is now counted over every request into the marker space (R: scanners guessing, clients reading
+their own markers, and reuse), not only over scanner guesses as in notebook 02: false links are at most R x M / 2^b
+for M markers issued. A new count, false links, is the number of links the rule made between sessions that do not
+belong to one true cooperation group.
+
+Results. At 64-bit markers the marker rule gave precision 1.00, recall 1.00 and customer cost 0 in all 20 runs; linking
+by shared address caught no cooperation group and blocked 60 to 67 customers; linking by similarity blocked 286 to 328
+customers with a mean recall of 0.14. Notebook 02's single run showed customer cost reaching zero at 24-bit markers.
+Over 20 runs that does not hold: 24-bit markers still produced a false link in 2 of the 20 runs (customer cost at most
+2), and on 16 times the traffic they blocked 23 customers on average. No false link appeared from 32 bits upward in any
+run at any size, and the observed false links follow the bound at every size. The paper therefore states the bound and
+recommends 64-bit markers, for which the bound stays below one in ten million at a thousand times the base traffic,
+rather than quoting 24 bits as sufficient.
+
+F4 and F5 are redrawn from the repeat runs (means, with whiskers from the lowest to the highest run); their design is
+unchanged. fig_detector and fig_marker_sweep accept either one run or the repeat summary.
+
+Module src/repeat.py. Outputs: reports/05_repeat_by_seed.csv, 05_repeat_summary.csv, 05_sweep_by_seed.csv,
+05_sweep_summary.csv, 05_scale_by_seed.csv, 05_scale_summary.csv, 05_repeat_runs.json; figures/F4_detector_results.png
+and F5_marker_length.png. Module map now: config, evidence, regulation, ranking, figures, detector, traffic, evaluate,
+coverage, repeat.

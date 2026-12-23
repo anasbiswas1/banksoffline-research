@@ -258,19 +258,34 @@ ZONE = {"edge": "#DCE9F5", "web": "#D6EFEC", "app": "#FCEFD3", "data": "#EAE6F2"
 
 
 def fig_detector(main, out: Path) -> Path:
-    """F4. Precision and recall of the three linking methods, and the customers each wrongly blocks."""
+    """F4. Precision and recall of the three linking methods, and the customers each wrongly blocks.
+
+    `main` is either one run (columns precision, recall, customer_cost) or the summary over repeat runs (columns
+    precision_mean, precision_min, precision_max and so on); with repeat runs the bars are means and the whiskers
+    span the lowest and highest run."""
     order = ["marker", "ip", "similarity"]
     m = main.set_index("mode").loc[order]
+    rep = "precision_mean" in m.columns
+
+    def val(k, metric):
+        return float(m.loc[k, f"{metric}_mean" if rep else metric])
+
+    def span(k, metric):
+        v = val(k, metric)
+        return (v - float(m.loc[k, f"{metric}_min"]), float(m.loc[k, f"{metric}_max"]) - v) if rep else (0.0, 0.0)
+
     labels = ["\n".join(textwrap.wrap(METHODS[k][0], 16, break_long_words=False)) for k in order]
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDTH, 2.7), gridspec_kw={"width_ratios": [1.55, 1.0], "wspace": 0.3})
     x = range(len(order))
+    ekw = dict(ecolor="#404040", elinewidth=0.7, capsize=1.8, capthick=0.7)
     for off, metric in [(-0.2, "precision"), (0.2, "recall")]:
-        vals = [m.loc[k, metric] for k in order]
-        bars = ax.bar([i + off for i in x], vals, width=0.38, color=METRIC_COLOR[metric],
-                      edgecolor="white", linewidth=0.5, label=metric.capitalize())
-        for i, v in zip(x, vals):
-            ax.text(i + off, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=6.0, color="#1A1A1A")
-    ax.set_ylim(0, 1.08)
+        vals = [val(k, metric) for k in order]
+        err = [[span(k, metric)[0] for k in order], [span(k, metric)[1] for k in order]]
+        ax.bar([i + off for i in x], vals, width=0.38, color=METRIC_COLOR[metric], edgecolor="white", linewidth=0.5,
+               label=metric.capitalize(), yerr=err if rep else None, error_kw=ekw)
+        for i, v, hi in zip(x, vals, err[1]):
+            ax.text(i + off, v + hi + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=6.0, color="#1A1A1A")
+    ax.set_ylim(0, 1.12)
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=6.4)
     ax.set_ylabel("Score (pairwise)", fontsize=6.8)
@@ -279,11 +294,14 @@ def fig_detector(main, out: Path) -> Path:
     ax.tick_params(length=2)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    costs = [int(m.loc[k, "customer_cost"]) for k in order]
-    cbars = bx.bar(list(x), costs, width=0.6, color=[METHODS[k][1] for k in order], edgecolor="white", linewidth=0.5)
-    for i, v in zip(x, costs):
-        bx.text(i, v + max(costs) * 0.02 + 1, str(v), ha="center", va="bottom", fontsize=6.4, color="#1A1A1A")
-    bx.set_ylim(0, max(costs) * 1.18)
+    costs = [val(k, "customer_cost") for k in order]
+    cerr = [[span(k, "customer_cost")[0] for k in order], [span(k, "customer_cost")[1] for k in order]]
+    bx.bar(list(x), costs, width=0.6, color=[METHODS[k][1] for k in order], edgecolor="white", linewidth=0.5,
+           yerr=cerr if rep else None, error_kw=ekw)
+    top = max(c + h for c, h in zip(costs, cerr[1]))
+    for i, v, hi in zip(x, costs, cerr[1]):
+        bx.text(i, v + hi + top * 0.02 + 1, f"{v:.0f}", ha="center", va="bottom", fontsize=6.4, color="#1A1A1A")
+    bx.set_ylim(0, top * 1.16)
     bx.set_xticks(list(x))
     bx.set_xticklabels(labels, fontsize=6.4)
     bx.set_ylabel("Real customers wrongly blocked", fontsize=6.8)
@@ -291,43 +309,59 @@ def fig_detector(main, out: Path) -> Path:
     bx.tick_params(length=2)
     for sp in ("top", "right"):
         bx.spines[sp].set_visible(False)
+    if rep:
+        n = int(m["seeds"].iloc[0])
+        fig.text(0.5, -0.06, f"Mean of {n} runs; whiskers span the lowest and highest run.", ha="center", va="top",
+                 fontsize=6.0, color="#595959")
     return _save(fig, out)
 
 
 def fig_marker_sweep(sweep, out: Path) -> Path:
-    """F5. How long a marker must be: customer cost falls to zero as markers lengthen, with precision rising to one."""
+    """F5. How long a marker must be: customer cost falls to zero as markers lengthen, with precision rising to one.
+
+    `sweep` is either one run (columns customer_cost, precision) or the summary over repeat runs (columns
+    customer_cost_mean, customer_cost_min, customer_cost_max, precision_mean)."""
     s = sweep.sort_values("marker_bits").reset_index(drop=True)
+    rep = "customer_cost_mean" in s.columns
+    cost = s["customer_cost_mean"] if rep else s["customer_cost"]
+    worst = s["customer_cost_max"] if rep else s["customer_cost"]
+    prec = s["precision_mean"] if rep else s["precision"]
     x = range(len(s))
     fig, ax = plt.subplots(figsize=(WIDTH * 0.62, 2.7))
     fig.subplots_adjust(left=0.12, right=0.86, top=0.9, bottom=0.16)
-    ax.bar(list(x), s["customer_cost"], width=0.6, color="#C98A00", edgecolor="white", linewidth=0.5,
-           label="Customers wrongly blocked")
+    err = [list(cost - s["customer_cost_min"]), list(s["customer_cost_max"] - cost)] if rep else None
+    ax.bar(list(x), cost, width=0.6, color="#C98A00", edgecolor="white", linewidth=0.5,
+           label="Customers wrongly blocked", yerr=err,
+           error_kw=dict(ecolor="#404040", elinewidth=0.7, capsize=1.8, capthick=0.7))
     ax.set_xticks(list(x))
     ax.set_xticklabels([str(int(b)) for b in s["marker_bits"]], fontsize=6.6)
     ax.set_xlabel("Marker length (bits)", fontsize=6.8)
     ax.set_ylabel("Real customers wrongly blocked", fontsize=6.8, color="#8C5A00")
     ax.tick_params(axis="y", labelcolor="#8C5A00", length=2)
     ax.tick_params(axis="x", length=2)
+    ax.set_ylim(0, float(worst.max()) * 1.08)
     for sp in ("top",):
         ax.spines[sp].set_visible(False)
     rx = ax.twinx()
-    rx.plot(list(x), s["precision"], color="#1F4E79", marker="o", markersize=3.2, lw=1.2, label="Precision")
+    rx.plot(list(x), prec, color="#1F4E79", marker="o", markersize=3.2, lw=1.2, label="Precision")
     rx.set_ylim(0, 1.06)
     rx.set_ylabel("Precision (pairwise)", fontsize=6.8, color="#1F4E79")
     rx.tick_params(axis="y", labelcolor="#1F4E79", length=2)
     for sp in ("top",):
         rx.spines[sp].set_visible(False)
-    zero = s.index[s["customer_cost"] == 0]
+    zero = s.index[worst == 0]
     if len(zero):
         j = int(zero[0])
+        bits = int(s.loc[j, "marker_bits"])
+        note = (f"no false links in any\nof {int(s['seeds'].iloc[0])} runs from {bits} bits" if rep
+                else f"zero false links\nat {bits} bits")
         ax.axvline(j, color="#595959", lw=0.8, ls=(0, (3, 2)))
-        ax.annotate(f"zero false links\nat {int(s.loc[j, 'marker_bits'])} bits", xy=(j, 0),
-                    xytext=(j + 1.5, max(s['customer_cost']) * 0.2), fontsize=6.2, color="#404040",
+        ax.annotate(note, xy=(j, 0), xytext=(j + 1.3, float(worst.max()) * 0.2), fontsize=6.2, color="#404040",
                     ha="center", va="center", arrowprops=dict(arrowstyle="->", color="#595959", lw=0.7))
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = rx.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.4, loc="center right", bbox_to_anchor=(1.0, 0.6),
-              handlelength=1.4)
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.4, loc="lower center", bbox_to_anchor=(0.5, 1.0),
+              ncol=2, handlelength=1.4, columnspacing=1.6)
     return _save(fig, out)
 
 

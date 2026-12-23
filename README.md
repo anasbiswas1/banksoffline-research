@@ -17,6 +17,7 @@ and no attack tooling, and no real bank, government or third-party system is tou
 - `02_detector_eval` selective-response detector and two baselines scored on generated traffic
 - `03_coverage_model` coverage of the framework by stage, chain, technique and rulebook element
 - `04_figures` figures F3 to F8
+- `05_repeat_runs` the detector study over 20 seeds and on larger traffic; F4 and F5 redrawn from it
 
 ## Layout
 - `notebooks/` numbered, independently runnable; each ends with the standard commit cell

@@ -1,0 +1,4 @@
+mode,seeds,precision_mean,precision_min,precision_max,recall_mean,recall_min,recall_max,customer_cost_mean,customer_cost_min,customer_cost_max
+marker,20,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0,0
+ip,20,0.0,0.0,0.0,0.0,0.0,0.0,62.9,60,67
+similarity,20,0.0063,0.0012,0.0165,0.1395,0.019,0.5429,308.35,286,328
