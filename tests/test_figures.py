@@ -15,7 +15,7 @@ def test_every_claim_has_a_timeline_label():
 def test_every_control_and_section_has_a_figure_name():
     t, r = evidence.tables(), regulation.tables()
     assert set(t["controls"].control_id) <= set(figures.CONTROL_NAMES)
-    assert set(r["clauses"].section) <= set(figures.SECTION_SHORT)
+    assert set(r["clauses"].key) <= set(figures.SECTION_SHORT)
 
 
 def test_figures_are_written(tmp_path):

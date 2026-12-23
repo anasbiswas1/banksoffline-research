@@ -25,8 +25,8 @@ TYPE_STYLE = {
     "press_report": ("#8C8C8C", "Press report"),
     "industry_advisory": ("#C98A00", "Software security release"),
 }
-STATUS_STYLE = {"required": ("#1F4E79", "Required"), "optional": ("#9DC3E6", "Optional"),
-                "not_found": ("#C98A00", "Not found in the sections checked")}
+STATUS_STYLE = {"required": ("#1F4E79", "Required"), "recommended": ("#4A86C5", "Recommended"),
+                "partly": ("#9DC3E6", "Partly covered"), "not_found": ("#C98A00", "Not found in either document")}
 PHASES = [("Getting in", [1, 2], "#DCE9F5", "#1F4E79"),
           ("Holding on", [3, 4, 5], "#D6EFEC", "#2A9D8F"),
           ("Spreading and acting", [6, 7], "#FCEFD3", "#C98A00"),
@@ -34,7 +34,17 @@ PHASES = [("Getting in", [1, 2], "#DCE9F5", "#1F4E79"),
 CONTROL_NAMES = {"D1": "Patch triage", "D2": "Login protection", "D3": "Website and web server guard",
                  "D4": "Least privilege", "D5": "Secrets off the web server", "D6": "Separation and outbound control",
                  "D7": "Transfer safeguards", "D8": "Selective response (dashed: under test)"}
-SECTION_SHORT = {"5.4": "Server security", "5.5": "Network security", "5.6": "LAN and WAN", "5.8": "Application security",
+SECTION_SHORT = {"ICT 5.4": "Server security", "ICT 5.5": "Network security", "ICT 5.6": "LAN and WAN",
+                 "ICT 5.8": "Application security", "ICT 5.9": "Database security", "ICT 5.11": "Patching",
+                 "ICT 5.17": "Logs", "ICT 5.18": "Cryptography", "ICT 6.1": "Threats and weaknesses",
+                 "ICT 6.2": "Scans and pen tests", "ICT 6.3": "Incident monitoring", "ICT 6.4": "Response team",
+                 "ICT 6.7": "Social engineering", "ICT 8.1": "Identity and access", "ICT 8.2": "Credentials",
+                 "ICT 8.3": "Privileged access", "ICT 8.5": "Input control", "ICT 11.3": "QR payments",
+                 "ICT 11.4": "Internet and app banking", "ICT 11.5": "Payment cards",
+                 "ICT 11.7": "Mobile financial services", "ICT 11.8": "SWIFT", "CSF 3.1.9": "Recording logs",
+                 "CSF 4.1.2": "Access control", "CSF 4.1.3": "Infrastructure security", "CSF 4.1.5": "Data security",
+                 "CSF 6.1.3": "Analysis (security tools)", "CSF 6.1.4": "Mitigation"}
+SHORT = {"5.4": "Server security", "5.5": "Network security", "5.6": "LAN and WAN", "5.8": "Application security",
                  "5.9": "Database security", "5.11": "Patching", "5.17": "Logs", "6.1": "Threats and weaknesses",
                  "6.2": "Scans and pen tests", "6.3": "Incident monitoring", "6.4": "Incident response team",
                  "8.1": "Identity and access", "8.2": "Credentials", "8.3": "Privileged access", "8.5": "Input control",
@@ -171,51 +181,65 @@ def fig_pipeline(stages, controls, out: Path) -> Path:
 
 
 def fig_regulation(clauses, elements, controls, out: Path) -> Path:
-    from regulation import section_key, STATUSES
-    secs = sorted(clauses.section, key=section_key)
+    from regulation import STATUSES, section_key
+
+    def keys(cell):
+        return [x.strip() for x in str(cell).split(";") if x.strip()]
+
+    secs = sorted({k for r in elements.requires for k in keys(r)}, key=section_key)
+    n_ict = sum(1 for k in secs if k.startswith("ICT"))
     cids = list(controls.control_id)
-    fig = plt.figure(figsize=(WIDTH - 0.5, 3.55))
-    gs = fig.add_gridspec(1, 2, width_ratios=[3.1, 1.25], wspace=0.08)
+    nrow, ncol = len(cids), len(secs)
+    fig = plt.figure(figsize=(WIDTH - 1.1, 3.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[4.0, 1.15], wspace=0.06)
     ax = fig.add_subplot(gs[0])
     bx = fig.add_subplot(gs[1], sharey=ax)
-    nrow = len(cids)
-    rank = {"required": 2, "optional": 1}
+    strength = {"required": 2, "recommended": 1}
     for i, cid in enumerate(cids):
         y = nrow - 1 - i
-        for j, s in enumerate(secs):
-            e = elements[(elements.control_id == cid) & (elements.section == s)]
+        e = elements[elements.control_id == cid]
+        for j, k in enumerate(secs):
             ax.add_patch(Rectangle((j, y), 1, 1, fc="white", ec="#D9D9D9", lw=0.5))
-            if len(e):
-                st = max(e.status, key=lambda v: rank.get(v, 0))
-                ax.add_patch(Rectangle((j + 0.06, y + 0.06), 0.88, 0.88, fc=STATUS_STYLE[st][0], ec="none"))
-                if len(e) > 1:
-                    ax.text(j + 0.5, y + 0.5, str(len(e)), ha="center", va="center", fontsize=6.2,
-                            color="white" if st == "required" else "#1A1A1A", fontweight="bold")
-    ax.set_xlim(0, len(secs))
+            hits = e[e.requires.map(lambda r: k in keys(r))]
+            if len(hits):
+                st = max(hits.status, key=lambda v: strength.get(v, 0))
+                ax.add_patch(Rectangle((j + 0.08, y + 0.08), 0.84, 0.84, fc=STATUS_STYLE[st][0], ec="none"))
+                if len(hits) > 1:
+                    ax.text(j + 0.5, y + 0.5, str(len(hits)), ha="center", va="center", fontsize=5.8,
+                            color="white", fontweight="bold")
+    ax.plot([n_ict, n_ict], [0, nrow + 1.0], color="#404040", lw=0.9, clip_on=False)
+    for x0, x1, lab in [(0, n_ict, "ICT Security Guideline v4.0 (2023)\nin force during the incident"),
+                        (n_ict, ncol, "Cybersecurity Framework\nv1.0, due 31 Dec 2026")]:
+        ax.text((x0 + x1) / 2, nrow + 0.18, lab, ha="center", va="bottom", fontsize=6.1, color="#1A1A1A",
+                linespacing=1.15)
+    ax.set_xlim(0, ncol)
     ax.set_ylim(0, nrow)
     ax.set_yticks([nrow - 1 - i + 0.5 for i in range(nrow)])
-    ax.set_yticklabels([f"{c}  {CONTROL_NAMES[c].split(' (')[0]}" for c in cids], fontsize=6.6)
-    ax.set_xticks([j + 0.5 for j in range(len(secs))])
-    ax.set_xticklabels([f"{s}  {SECTION_SHORT[s]}" for s in secs], rotation=90, ha="center", va="top",
-                       fontsize=6.2)
+    ax.set_yticklabels([f"{c}  {CONTROL_NAMES[c].split(' (')[0]}" for c in cids], fontsize=6.5)
+    ax.set_xticks([j + 0.5 for j in range(ncol)])
+    ax.set_xticklabels([f"{k.split(' ', 1)[1]}  {SECTION_SHORT[k]}" for k in secs], rotation=90, ha="center",
+                       va="top", fontsize=5.9)
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    ax.set_title("(a) Guideline section that requires each control", fontsize=7.2, loc="left")
+    ax.set_title("(a) Sections that require each control", fontsize=7.2, loc="left", pad=24)
     left = [0.0] * nrow
+    present = []
     for st in STATUSES:
         vals = [int(((elements.control_id == c) & (elements.status == st)).sum()) for c in cids]
+        if sum(vals):
+            present.append(st)
         ys = [nrow - 1 - i + 0.5 for i in range(nrow)]
         bx.barh(ys, vals, left=left, height=0.62, color=STATUS_STYLE[st][0], edgecolor="white", linewidth=0.5)
         left = [a + b for a, b in zip(left, vals)]
-    bx.set_xlim(0, max(left) + 0.6)
-    bx.set_xlabel("Elements of each control", fontsize=6.6)
+    bx.set_xlim(0, max(left) + 0.5)
+    bx.set_xlabel("Elements of each control", fontsize=6.5)
     bx.tick_params(axis="y", left=False, labelleft=False)
     bx.tick_params(axis="x", labelsize=6.2, length=2)
     for sp in ("top", "right", "left"):
         bx.spines[sp].set_visible(False)
-    bx.set_title("(b) What the guideline covers", fontsize=7.2, loc="left")
-    handles = [Patch(fc=c, label=lab) for c, lab in STATUS_STYLE.values()]
-    bx.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.04, -0.2), ncol=1, frameon=False, fontsize=6.5,
+    bx.set_title("(b) What the two documents cover", fontsize=7.2, loc="left", pad=24)
+    handles = [Patch(fc=STATUS_STYLE[s][0], label=STATUS_STYLE[s][1]) for s in present]
+    bx.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.05, -0.2), ncol=1, frameon=False, fontsize=6.4,
               handlelength=1.4)
     return _save(fig, out)

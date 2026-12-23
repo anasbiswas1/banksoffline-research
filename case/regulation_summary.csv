@@ -1,9 +1,9 @@
-control_id,name,required,optional,not_found,coverage,sections
-D1,Patch triage,3,0,1,partly required,5.11; 6.1; 6.2
-D2,Login protection,2,1,1,partly required,5.8; 8.2; 8.3
-D3,Website folder and web server configuration guard,2,0,1,partly required,5.4; 5.17
-D4,Least privilege,3,0,1,partly required,8.1; 8.3
-D5,Secrets off the web server,1,0,1,partly required,5.9
-D6,Separation and outbound control,3,0,0,fully required,5.5; 5.6
-D7,Transfer safeguards,3,0,1,partly required,8.5; 11.4
-D8,Marked breadcrumbs and selective blocking,2,0,1,partly required,6.3; 6.4
+control_id,name,required,recommended,partly,not_found,coverage,requiring_sections
+D1,Patch triage,4,0,0,0,fully required,ICT 5.11; ICT 6.1; ICT 6.2; ICT 11.4; CSF 6.1.3
+D2,Login protection,3,0,1,0,partly required,ICT 6.7; ICT 8.2; ICT 8.3; CSF 4.1.2
+D3,Website folder and web server configuration guard,3,0,0,0,fully required,ICT 5.4; ICT 5.17; ICT 6.3; CSF 4.1.5
+D4,Least privilege,3,0,1,0,partly required,ICT 8.1; ICT 8.3
+D5,Secrets off the web server,1,0,1,0,partly required,ICT 5.9
+D6,Separation and outbound control,3,0,0,0,fully required,ICT 5.5; ICT 5.6
+D7,Transfer safeguards,3,0,2,1,partly required,ICT 8.5; ICT 11.4
+D8,Marked breadcrumbs and selective blocking,4,0,0,1,partly required,ICT 6.3; ICT 6.4; CSF 4.1.3; CSF 6.1.3; CSF 6.1.4

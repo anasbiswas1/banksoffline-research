@@ -1,0 +1,152 @@
+{
+  "documents": [
+    {
+      "document": "ICT",
+      "title": "Bangladesh Bank, Guideline on ICT Security, version 4.0",
+      "issued": "2023",
+      "status_during_incident": "in force",
+      "source": "https://www.bb.org.bd/aboutus/regulationguideline/brpd/jun192023_ictsecurityv4.pdf"
+    },
+    {
+      "document": "CSF",
+      "title": "Bangladesh Bank, Cybersecurity Framework, version 1.0",
+      "issued": "March 2026",
+      "status_during_incident": "full implementation due 31 December 2026",
+      "source": "https://www.tbsnews.net/economy/banking/cenbank-introduces-new-cybersecurity-framework-financial-sector-1397126"
+    }
+  ],
+  "regulation": {
+    "elements": 31,
+    "by_status": {
+      "required": 24,
+      "recommended": 0,
+      "partly": 5,
+      "not_found": 2
+    },
+    "in_force_required": 22,
+    "sections": 28
+  },
+  "coverage": [
+    {
+      "control_id": "D1",
+      "coverage": "fully required",
+      "required": 4,
+      "recommended": 0,
+      "partly": 0,
+      "not_found": 0
+    },
+    {
+      "control_id": "D2",
+      "coverage": "partly required",
+      "required": 3,
+      "recommended": 0,
+      "partly": 1,
+      "not_found": 0
+    },
+    {
+      "control_id": "D3",
+      "coverage": "fully required",
+      "required": 3,
+      "recommended": 0,
+      "partly": 0,
+      "not_found": 0
+    },
+    {
+      "control_id": "D4",
+      "coverage": "partly required",
+      "required": 3,
+      "recommended": 0,
+      "partly": 1,
+      "not_found": 0
+    },
+    {
+      "control_id": "D5",
+      "coverage": "partly required",
+      "required": 1,
+      "recommended": 0,
+      "partly": 1,
+      "not_found": 0
+    },
+    {
+      "control_id": "D6",
+      "coverage": "fully required",
+      "required": 3,
+      "recommended": 0,
+      "partly": 0,
+      "not_found": 0
+    },
+    {
+      "control_id": "D7",
+      "coverage": "partly required",
+      "required": 3,
+      "recommended": 0,
+      "partly": 2,
+      "not_found": 1
+    },
+    {
+      "control_id": "D8",
+      "coverage": "partly required",
+      "required": 4,
+      "recommended": 0,
+      "partly": 0,
+      "not_found": 1
+    }
+  ],
+  "not_required": [
+    {
+      "control_id": "D2",
+      "element": "Alert when many failed logins are followed by a success",
+      "status": "partly",
+      "items": "CSF 3.1.9.9(c); ICT 11.7.19(h)"
+    },
+    {
+      "control_id": "D4",
+      "element": "Alert on new accounts, keys, scheduled jobs and services",
+      "status": "partly",
+      "items": "CSF 3.1.9.9(d); ICT 6.3.11"
+    },
+    {
+      "control_id": "D5",
+      "element": "Keep database passwords and keys out of files the website can read",
+      "status": "partly",
+      "items": "ICT 11.8.2(i); ICT 5.18.3, 5.18.4"
+    },
+    {
+      "control_id": "D7",
+      "element": "Daily and per-transfer limits",
+      "status": "partly",
+      "items": "ICT 11.3.4; ICT 11.7.2"
+    },
+    {
+      "control_id": "D7",
+      "element": "Hold or cooling-off period for newly added payees",
+      "status": "not_found",
+      "items": ""
+    },
+    {
+      "control_id": "D7",
+      "element": "Transaction alerts to the customer",
+      "status": "partly",
+      "items": "ICT 11.5.11; ICT 11.7.17"
+    },
+    {
+      "control_id": "D8",
+      "element": "Link cooperating sessions and isolate the group while serving everyone else",
+      "status": "not_found",
+      "items": ""
+    }
+  ],
+  "required_but_not_yet_due": [
+    {
+      "control_id": "D8",
+      "element": "Decoy systems that lure attackers into fake environments",
+      "items": "CSF 6.1.3.12(n)"
+    },
+    {
+      "control_id": "D8",
+      "element": "Quickly block, isolate or quarantine what is compromised",
+      "items": "CSF 4.1.3.17, 4.1.3.18; CSF 6.1.4.8"
+    }
+  ],
+  "figure": "figures/F3_guideline_map.png"
+}

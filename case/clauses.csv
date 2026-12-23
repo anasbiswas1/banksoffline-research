@@ -1,17 +1,29 @@
-section,title,page
-5.4,Server Security Management,26
-5.5,Network Security Management,27
-5.6,Local Area Network/Wide Area Network Management,29
-5.8,Application Security Management,31
-5.9,Database Security Management,31
-5.11,System Upgrade and Patch Management,32
-5.17,Log Management,38
-6.1,Threat and Vulnerability Management,40
-6.2,Vulnerability Assessment and Penetration Testing (VAPT),41
-6.3,Security Incident Management and Monitoring,42
-6.4,Formation of CIRT,43
-8.1,User Identity and Access Management,48
-8.2,Credential Management,48
-8.3,Privileged Access Management,49
-8.5,Input Control,50
-11.4,Internet and App Banking,61
+key,document,section,title,page
+ICT 5.4,ICT,5.4,Server Security Management,26
+ICT 5.5,ICT,5.5,Network Security Management,27
+ICT 5.6,ICT,5.6,Local Area Network/Wide Area Network Management,29
+ICT 5.8,ICT,5.8,Application Security Management,31
+ICT 5.9,ICT,5.9,Database Security Management,31
+ICT 5.11,ICT,5.11,System Upgrade and Patch Management,32
+ICT 5.17,ICT,5.17,Log Management,38
+ICT 5.18,ICT,5.18,Cryptography,38
+ICT 6.1,ICT,6.1,Threat and Vulnerability Management,40
+ICT 6.2,ICT,6.2,Vulnerability Assessment and Penetration Testing (VAPT),41
+ICT 6.3,ICT,6.3,Security Incident Management and Monitoring,42
+ICT 6.4,ICT,6.4,Formation of CIRT,43
+ICT 6.7,ICT,6.7,Social Engineering,44
+ICT 8.1,ICT,8.1,User Identity and Access Management,48
+ICT 8.2,ICT,8.2,Credential Management,48
+ICT 8.3,ICT,8.3,Privileged Access Management,49
+ICT 8.5,ICT,8.5,Input Control,50
+ICT 11.3,ICT,11.3,QR Based Transactions,61
+ICT 11.4,ICT,11.4,Internet and App Banking,62
+ICT 11.5,ICT,11.5,Payment Cards,63
+ICT 11.7,ICT,11.7,Mobile Financial Services,64
+ICT 11.8,ICT,11.8,SWIFT System,67
+CSF 3.1.9,CSF,3.1.9,Recording Logs,19
+CSF 4.1.2,CSF,4.1.2,Access Control,22
+CSF 4.1.3,CSF,4.1.3,ICT Infrastructure Security and Procedures,23
+CSF 4.1.5,CSF,4.1.5,Encryption and Data Security,26
+CSF 6.1.3,CSF,6.1.3,Analysis,36
+CSF 6.1.4,CSF,6.1.4,Mitigation,37

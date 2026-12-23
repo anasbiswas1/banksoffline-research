@@ -66,3 +66,26 @@ control id. Only D1 to D7 are ranked; D8 is the method under test and enters the
 Module `src/ranking.py`.
 
 Module map now: `config`, `evidence`, `regulation`, `ranking`, `figures`.
+
+## Amendment 7 (notebook 01b): both rulebooks read in full
+
+Notebook 01 checked each element only against the sections listed beside it, and three of its seven not-found elements
+are in fact required elsewhere in the 2023 guideline: alerts on changes to files and configuration (6.3.8, 6.3.11), a
+web application firewall for internet and app banking (11.4.15), and multi-factor authentication for critical systems
+(6.7.5). The map is rebuilt from a reading of the whole guideline and of Bangladesh Bank's Cybersecurity Framework
+v1.0 (2026), which banks must implement fully by 31 December 2026.
+
+Section keys now carry the document (ICT or CSF). Every element lists the sections that require it, or the nearest
+related sections when nothing does, with the exact items cited. Statuses: required, recommended, partly (related rules
+cover part of it, or cover it only for other systems), not_found. Each element also records whether its requirement
+was in force during the incident (a 2023 guideline requirement) or still within the framework's implementation
+window, and the enforcement table may cite only rules in force. Notebook 01's case/clauses.csv,
+regulation_elements.csv, regulation_summary.csv, enforcement.csv and figures/F3_guideline_map.png are overwritten;
+reports/01_case_analysis.json stays as notebook 01's record and is superseded by reports/01b_guideline_fulltext.json.
+
+Result: 31 elements, 24 required (22 by the 2023 guideline in force during the incident, 2 only by the framework),
+5 partly covered and 2 found in neither document: holds on newly added payees, and linking cooperating sessions to
+isolate the group. D1, D3 and D6 are fully required. The framework requires decoy systems (6.1.3.12(n)) and quick
+blocking, isolation and quarantine (4.1.3.17, 4.1.3.18, 6.1.4.8), so D8 is framed as a way to meet those
+requirements at the web layer; its new part is the session linking. Transfer limits for internet banking are set by
+separate Bangladesh Bank payment circulars, outside this map.

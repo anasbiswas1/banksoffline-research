@@ -35,36 +35,50 @@ def test_summary_counts_add_up():
     summ = regulation.summary(r, t["controls"])
     el = r["regulation_elements"]
     for row in summ.itertuples():
-        assert row.required + row.optional + row.not_found == int((el.control_id == row.control_id).sum())
+        total = row.required + row.recommended + row.partly + row.not_found
+        assert total == int((el.control_id == row.control_id).sum())
         assert row.coverage in {"fully required", "partly required", "not required"}
+
+
+def test_in_force_flag_follows_the_2023_guideline():
+    _, r = fresh()
+    el = r["regulation_elements"]
+    for row in el.itertuples():
+        expected = any(k.strip().startswith("ICT") for k in row.requires.split(";") if k.strip())
+        assert row.in_force_during_incident == expected
+
+
+def test_required_without_a_section_is_caught():
+    t, r = fresh()
+    i = r["regulation_elements"].index[r["regulation_elements"].status == "required"][0]
+    r["regulation_elements"].loc[i, "requires"] = ""
+    assert any("names no requiring section" in p for p in run(t, r)["problems"])
+
+
+def test_partly_with_a_requiring_section_is_caught():
+    t, r = fresh()
+    i = r["regulation_elements"].index[r["regulation_elements"].status == "partly"][0]
+    r["regulation_elements"].loc[i, "requires"] = "ICT 5.4"
+    assert any("is partly but names a requiring section" in p for p in run(t, r)["problems"])
 
 
 def test_unknown_section_is_caught():
     t, r = fresh()
-    r["regulation_elements"].loc[0, "section"] = "9.99"
-    assert any("unknown section" in p for p in run(t, r)["problems"])
+    r["regulation_elements"].loc[0, "requires"] = "ICT 9.99"
+    assert any("unknown section 'ICT 9.99'" in p for p in run(t, r)["problems"])
 
 
-def test_not_found_with_a_section_is_caught():
+def test_unused_section_is_caught():
     t, r = fresh()
-    i = r["regulation_elements"].index[r["regulation_elements"].status == "not_found"][0]
-    r["regulation_elements"].loc[i, "section"] = "5.4"
-    assert any("is not_found but names section" in p for p in run(t, r)["problems"])
-
-
-def test_cited_section_missing_from_checked_is_caught():
-    t, r = fresh()
-    i = r["regulation_elements"].index[r["regulation_elements"].status == "required"][0]
-    r["regulation_elements"].loc[i, "checked"] = "6.3"
-    assert any("missing from its checked list" in p for p in run(t, r)["problems"])
-
-
-def test_unused_clause_is_caught():
-    t, r = fresh()
-    extra = r["clauses"].iloc[[0]].copy()
-    extra.loc[:, "section"] = "4.3"
+    extra = pd.DataFrame([("ICT 4.3", "ICT", "4.3", "Incident Management", 14)], columns=r["clauses"].columns)
     r["clauses"] = pd.concat([r["clauses"], extra], ignore_index=True)
-    assert "section 4.3: listed but not used" in run(t, r)["problems"]
+    assert "section ICT 4.3: listed but not used" in run(t, r)["problems"]
+
+
+def test_enforcement_only_uses_rules_in_force():
+    t, r = fresh()
+    r["enforcement"].loc[0, "sections"] = "CSF 4.1.2"
+    assert any("was not yet due during the incident" in p for p in run(t, r)["problems"])
 
 
 def test_enforcement_claim_must_exist():
