@@ -1,0 +1,6 @@
+recognised,seeds,groups,linked_share_mean,linked_share_min,linked_share_max,expected,links_outside_pairs
+0,20,200,0.8768,0.825,0.92,0.8818,0
+2,20,200,0.7752,0.705,0.82,0.7709,0
+4,20,200,0.5365,0.47,0.6,0.5343,0
+5,20,200,0.3228,0.25,0.375,0.3226,0
+6,20,200,0.0,0.0,0.0,0.0,0

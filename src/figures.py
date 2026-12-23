@@ -1,10 +1,12 @@
 """Paper figures. Case study: F1 incident timeline, F2 attack stages with the controls that act on them, F3 controls
 against Bangladesh Bank's two security rulebooks. Results and framework: F4 detector results, F5 marker length,
-F6 framework architecture, F7 coverage model, F8 marker mechanism. All saved at 600 dpi with the paper's own names."""
+F6 framework architecture, F7 coverage model, F8 marker mechanism, F9 partial reuse, F10 recorded traffic. All saved
+at 600 dpi with the paper's own names."""
 from __future__ import annotations
 
 import textwrap
 from datetime import date
+from math import comb
 from pathlib import Path
 
 import matplotlib
@@ -55,7 +57,7 @@ SHORT = {
     "C01": "National Savings system down (6 to 13 Dec)",
     "C02": "BCC official: AI agents used in National Savings attack",
     "C03": "CIRT critical advisory: seven-stage intrusions",
-    "C04": "Advisory detail: weak passwords, web shells, persistence",
+    "C04": "Advisory detail: weak passwords, webshells, persistence",
     "C05": "Warning signs published with the alert",
     "C06": "CIRT: known holes in outdated legacy technology",
     "C07": "Sonali internet banking off from 15 Dec",
@@ -209,9 +211,9 @@ def fig_regulation(clauses, elements, controls, out: Path) -> Path:
                 if len(hits) > 1:
                     ax.text(j + 0.5, y + 0.5, str(len(hits)), ha="center", va="center", fontsize=5.8,
                             color="white", fontweight="bold")
-    ax.plot([n_ict, n_ict], [0, nrow + 1.0], color="#404040", lw=0.9, clip_on=False)
+    ax.plot([n_ict, n_ict], [0, nrow + 1.3], color="#404040", lw=0.9, clip_on=False)
     for x0, x1, lab in [(0, n_ict, "ICT Security Guideline v4.0 (2023)\nin force during the incident"),
-                        (n_ict, ncol, "Cybersecurity Framework\nv1.0, due 31 Dec 2026")]:
+                        (n_ict, ncol, "Cybersecurity\nFramework v1.0,\ndue 31 Dec 2026")]:
         ax.text((x0 + x1) / 2, nrow + 0.18, lab, ha="center", va="bottom", fontsize=6.1, color="#1A1A1A",
                 linespacing=1.15)
     ax.set_xlim(0, ncol)
@@ -224,7 +226,7 @@ def fig_regulation(clauses, elements, controls, out: Path) -> Path:
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    ax.set_title("(a) Sections that require each control", fontsize=7.2, loc="left", pad=24)
+    ax.set_title("(a) Sections that require each control", fontsize=7.2, loc="left", pad=32)
     left = [0.0] * nrow
     present = []
     for st in STATUSES:
@@ -241,7 +243,7 @@ def fig_regulation(clauses, elements, controls, out: Path) -> Path:
     bx.xaxis.set_major_locator(MaxNLocator(integer=True))
     for sp in ("top", "right", "left"):
         bx.spines[sp].set_visible(False)
-    bx.set_title("(b) What the two documents cover", fontsize=7.2, loc="left", pad=24)
+    bx.set_title("(b) What the two documents cover", fontsize=7.2, loc="left", pad=32)
     handles = [Patch(fc=STATUS_STYLE[s][0], label=STATUS_STYLE[s][1]) for s in present]
     bx.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.05, -0.2), ncol=1, frameon=False, fontsize=6.4,
               handlelength=1.4)
@@ -304,8 +306,8 @@ def fig_detector(main, out: Path) -> Path:
     bx.set_ylim(0, top * 1.16)
     bx.set_xticks(list(x))
     bx.set_xticklabels(labels, fontsize=6.4)
-    bx.set_ylabel("Real customers wrongly blocked", fontsize=6.8)
-    bx.set_title("(b) Cost to real customers", fontsize=7.4, loc="left", pad=6)
+    bx.set_ylabel("Honest sessions wrongly blocked", fontsize=6.8)
+    bx.set_title("(b) Customer cost", fontsize=7.4, loc="left", pad=6)
     bx.tick_params(length=2)
     for sp in ("top", "right"):
         bx.spines[sp].set_visible(False)
@@ -331,12 +333,12 @@ def fig_marker_sweep(sweep, out: Path) -> Path:
     fig.subplots_adjust(left=0.12, right=0.86, top=0.9, bottom=0.16)
     err = [list(cost - s["customer_cost_min"]), list(s["customer_cost_max"] - cost)] if rep else None
     ax.bar(list(x), cost, width=0.6, color="#C98A00", edgecolor="white", linewidth=0.5,
-           label="Customers wrongly blocked", yerr=err,
+           label="Honest sessions wrongly blocked", yerr=err,
            error_kw=dict(ecolor="#404040", elinewidth=0.7, capsize=1.8, capthick=0.7))
     ax.set_xticks(list(x))
     ax.set_xticklabels([str(int(b)) for b in s["marker_bits"]], fontsize=6.6)
     ax.set_xlabel("Marker length (bits)", fontsize=6.8)
-    ax.set_ylabel("Real customers wrongly blocked", fontsize=6.8, color="#8C5A00")
+    ax.set_ylabel("Honest sessions wrongly blocked", fontsize=6.8, color="#8C5A00")
     ax.tick_params(axis="y", labelcolor="#8C5A00", length=2)
     ax.tick_params(axis="x", length=2)
     ax.set_ylim(0, float(worst.max()) * 1.08)
@@ -498,8 +500,8 @@ def fig_mechanism(out: Path) -> Path:
             ax.text((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + dy, label, ha="center", va="bottom", fontsize=5.6,
                     color="#404040", linespacing=1.05)
 
-    titles = ["1. Each session gets\nits own hidden marks", "2. A second session uses a\nmark it was never shown",
-              "3. The bank looks up\nwho was shown the mark", "4. Only the linked\ngroup is blocked"]
+    titles = ["1. Each session gets its\nown hidden markers", "2. A second session uses a\nmarker it was never shown",
+              "3. The bank looks up who\nwas shown the marker", "4. Only the linked\ngroup is blocked"]
     x0 = [i * (cw + gap) for i in range(4)]
     for i, t in enumerate(titles):
         ax.add_patch(FancyBboxPatch((x0[i], 0.0), cw, top, boxstyle="round,pad=0,rounding_size=0.08", fc="#FAFAFA",
@@ -510,34 +512,34 @@ def fig_mechanism(out: Path) -> Path:
             arrow((x0[i] + cw + 0.03, top / 2), (x0[i + 1] - 0.03, top / 2))
 
     # panel 1: sessions and their marks
-    rows = [("Customer A", "mark a", ben), ("Session B", "mark b", hos), ("Customer C", "mark c", ben)]
+    rows = [("Customer A", "marker a", ben), ("Session B", "marker b", hos), ("Customer C", "marker c", ben)]
     for k, (name, mark, st) in enumerate(rows):
         y = 1.72 - 0.62 * k
         box(x0[0] + 0.12, y, 1.12, 0.44, name, st)
         arrow((x0[0] + 1.26, y + 0.22), (x0[0] + 1.52, y + 0.22))
         box(x0[0] + 1.54, y, 0.84, 0.44, mark, ("white", st[1]), fs=5.9)
-    ax.text(x0[0] + cw / 2, 0.2, "A mark is a page address that does\nnot exist, hidden in the page.",
+    ax.text(x0[0] + cw / 2, 0.2, "A marker is a page address that\ndoes not exist, hidden in the page.",
             ha="center", va="center", fontsize=5.5, color="#404040", linespacing=1.1)
 
     # panel 2: reuse by a second session
     box(x0[1] + 0.14, 1.62, 0.98, 0.44, "Session B", hos)
     box(x0[1] + 1.38, 1.62, 0.98, 0.44, "Session D", hos)
     arrow((x0[1] + 1.14, 1.84), (x0[1] + 1.36, 1.84))
-    ax.text(x0[1] + cw / 2, 2.12, "B passes mark b to D", ha="center", va="bottom", fontsize=5.6, color="#404040")
+    ax.text(x0[1] + cw / 2, 2.12, "B passes marker b to D", ha="center", va="bottom", fontsize=5.6, color="#404040")
     box(x0[1] + 0.75, 0.42, 1.0, 0.44, "Bank website", neu)
     arrow((x0[1] + 1.87, 1.6), (x0[1] + 1.4, 0.9))
-    ax.text(x0[1] + 1.72, 1.22, "D asks for\nmark b", ha="left", va="center", fontsize=5.6, color="#404040",
+    ax.text(x0[1] + 1.72, 1.22, "D asks for\nmarker b", ha="left", va="center", fontsize=5.6, color="#404040",
             linespacing=1.05)
 
     # panel 3: owner table and link rule
-    ax.text(x0[2] + cw / 2, 2.24, "Record of marks shown", ha="center", va="center", fontsize=5.9, color="#1A1A1A",
+    ax.text(x0[2] + cw / 2, 2.24, "Record of markers shown", ha="center", va="center", fontsize=5.9, color="#1A1A1A",
             fontweight="bold")
-    for k, (mark, who, st) in enumerate([("mark a", "A", ben), ("mark b", "B", hos), ("mark c", "C", ben)]):
+    for k, (mark, who, st) in enumerate([("marker a", "A", ben), ("marker b", "B", hos), ("marker c", "C", ben)]):
         y = 1.74 - 0.42 * k
         box(x0[2] + 0.35, y, 0.95, 0.3, mark, ("white", st[1]), fs=5.7)
         box(x0[2] + 1.36, y, 0.8, 0.3, f"shown to {who}", ("white", "#8C8C8C"), fs=5.7)
     ax.add_patch(Rectangle((x0[2] + 0.29, 1.265), 1.93, 0.41, fc="none", ec="#C98A00", lw=1.1))
-    ax.text(x0[2] + cw / 2, 0.44, "Mark b was shown to B but\nasked for by D, so B and D\nare linked.",
+    ax.text(x0[2] + cw / 2, 0.44, "Marker b was shown to B but\nasked for by D, so B and D\nare linked.",
             ha="center", va="center", fontsize=5.6, color="#404040", linespacing=1.1)
 
     # panel 4: selective response
@@ -556,4 +558,110 @@ def fig_mechanism(out: Path) -> Path:
     ax.set_xlim(-0.05, x0[3] + cw + 0.05)
     ax.set_ylim(-0.05, top + 0.05)
     ax.axis("off")
+    return _save(fig, out)
+
+
+REUSE_STYLE = {1: ("#8C8C8C", 1.0), 3: ("#4A86C5", 1.0), 6: ("#1F4E79", 1.6), 12: ("#2A9D8F", 1.0)}
+
+
+def fig_reuse(summary, real_links: int, out: Path, used: int = 6) -> Path:
+    """F9. Partial reuse: the chance that two cooperating sessions are linked when the second asks for only some of
+    the addresses the first collected. Lines are the closed form, points the simulated share with its range.
+
+    `summary` has columns markers, reused, linked_share_mean, linked_share_min, linked_share_max and seeds."""
+    s = summary.sort_values(["markers", "reused"])
+    top = int(s["reused"].max())
+    fig, ax = plt.subplots(figsize=(WIDTH * 0.62, 2.7))
+    fig.subplots_adjust(left=0.12, right=0.97, top=0.96, bottom=0.2)
+    xs = list(range(1, top + 1))
+    for j, grp in s.groupby("markers"):
+        colour, lw = REUSE_STYLE.get(int(j), ("#595959", 1.0))
+        curve = [1.0 - comb(real_links, n) / comb(real_links + int(j), n) if n <= real_links else 1.0 for n in xs]
+        label = f"{int(j)} marker per page" if int(j) == 1 else f"{int(j)} markers per page"
+        if int(j) == used:
+            label += " (used here)"
+        ax.plot(xs, curve, color=colour, lw=lw, label=label, zorder=2)
+        mean = grp["linked_share_mean"]
+        err = [list(mean - grp["linked_share_min"]), list(grp["linked_share_max"] - mean)]
+        ax.errorbar(list(grp["reused"]), list(mean), yerr=err, fmt="o", color=colour, markersize=2.8,
+                    elinewidth=0.7, capsize=1.6, capthick=0.7, zorder=3)
+    ax.set_xlim(0.4, top + 0.6)
+    ax.set_ylim(0, 1.04)
+    ax.set_xticks([x for x in (1, 2, 3, 5, 10, 15, 20) if x <= top])
+    ax.set_xlabel("Addresses the second session reuses from the first", fontsize=6.8)
+    ax.set_ylabel("Chance the two sessions are linked", fontsize=6.8)
+    ax.tick_params(length=2)
+    ax.grid(axis="y", color="#E3E3E3", lw=0.5)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.legend(frameon=False, fontsize=6.3, loc="lower right", handlelength=1.6, borderaxespad=0.6)
+    n = int(s["seeds"].iloc[0])
+    fig.text(0.545, 0.012, f"{real_links} real links per page. Lines: closed form. Points: mean of {n} runs, with "
+             "the lowest and highest run.", ha="center", va="bottom", fontsize=6.0, color="#595959")
+    return _save(fig, out)
+
+
+def fig_recorded(replay, baselines, out: Path, bits: int = 64) -> Path:
+    """F10. The rule on recorded traffic. (a) Recorded sessions blocked per day by three ways of grouping sessions.
+    (b) False links per day against marker length, with the bound.
+
+    `replay` has one row per day and marker length (columns marker_bits, false_links, false_link_bound,
+    recorded_sessions_blocked); `baselines` has one row per day (columns address_recorded_sessions_blocked and
+    similarity_recorded_sessions_blocked_floor)."""
+    days = int(replay["day"].nunique())
+    at = replay[replay["marker_bits"] == bits]["recorded_sessions_blocked"]
+    series = [("Marked\nbreadcrumbs (D8)", at, "#1F4E79"),
+              ("Shared-address\nlinking", baselines["address_recorded_sessions_blocked"], "#C98A00"),
+              ("Behavioural-\nsimilarity linking\n(at least)", baselines["similarity_recorded_sessions_blocked_floor"],
+               "#8C8C8C")]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(WIDTH, 2.8), gridspec_kw={"width_ratios": [1.0, 1.25], "wspace": 0.32})
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.9, bottom=0.2)
+    means = [float(v.mean()) for _, v, _ in series]
+    err = [[m - float(v.min()) for m, (_, v, _) in zip(means, series)],
+           [float(v.max()) - m for m, (_, v, _) in zip(means, series)]]
+    ax.bar(range(3), means, width=0.6, color=[c for _, _, c in series], edgecolor="white", linewidth=0.5, yerr=err,
+           error_kw=dict(ecolor="#404040", elinewidth=0.7, capsize=1.8, capthick=0.7))
+    top = max(m + e for m, e in zip(means, err[1])) or 1.0
+    for i, (m, e) in enumerate(zip(means, err[1])):
+        ax.text(i, m + e + top * 0.02, f"{m:,.0f}", ha="center", va="bottom", fontsize=6.4, color="#1A1A1A")
+    ax.set_ylim(0, top * 1.14)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels([n for n, _, _ in series], fontsize=6.3)
+    ax.set_ylabel("Recorded sessions blocked per day", fontsize=6.8)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    ax.set_title("(a) Who is cut off on a recorded day", fontsize=7.4, loc="left", pad=6)
+    ax.tick_params(length=2)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+
+    g = replay.groupby("marker_bits").agg(seen=("false_links", "mean"), bound=("false_link_bound", "mean")).reset_index()
+    x = list(range(len(g)))
+    floor = 10.0 ** -12
+    bx.set_yscale("log")
+    bx.plot(x, [max(v, floor) for v in g["bound"]], color="#595959", lw=1.0, ls=(0, (4, 2)), marker="s", markersize=2.6,
+            label="Bound", zorder=2)
+    hit = [(i, v) for i, v in zip(x, g["seen"]) if v > 0]
+    none = [i for i, v in zip(x, g["seen"]) if v == 0]
+    if hit:
+        bx.plot([i for i, _ in hit], [v for _, v in hit], color="#C98A00", lw=0, marker="o", markersize=4.2,
+                label="Observed", zorder=3)
+    if none:
+        bx.plot(none, [floor * 6] * len(none), color="#1F4E79", lw=0, marker="o", markersize=4.2, markerfacecolor="white",
+                markeredgewidth=0.9, label="None observed", zorder=3, clip_on=False)
+    bx.axhline(1.0, color="#B0B0B0", lw=0.6)
+    bx.text(-0.42, 0.45, "one false link per day", ha="left", va="top", fontsize=5.8, color="#7A7A7A")
+    bx.set_xlim(-0.5, len(g) - 0.5)
+    bx.set_ylim(floor, max(float(g["bound"].max()), float(g["seen"].max()), 1.0) * 30)
+    bx.set_xticks(x)
+    bx.set_xticklabels([str(int(b)) for b in g["marker_bits"]], fontsize=6.6)
+    bx.set_xlabel("Marker length (bits)", fontsize=6.8)
+    bx.set_ylabel("False links per day", fontsize=6.8)
+    bx.set_title("(b) False links against marker length", fontsize=7.4, loc="left", pad=6)
+    bx.tick_params(length=2, which="both")
+    bx.legend(frameon=False, fontsize=6.4, loc="upper right", handlelength=1.8)
+    for sp in ("top", "right"):
+        bx.spines[sp].set_visible(False)
+    fig.text(0.5, 0.015, f"Mean of {days} recorded days; whiskers span the lowest and highest day.", ha="center",
+             va="bottom", fontsize=6.0, color="#595959")
     return _save(fig, out)

@@ -71,3 +71,21 @@ def test_result_figures_accept_repeat_summaries(tmp_path):
     ss = repeat.summarise_sweep(repeat.repeat_sweep([1, 2], bits=(8, 32, 64)))
     paths = [figures.fig_detector(ms, tmp_path / "f4.png"), figures.fig_marker_sweep(ss, tmp_path / "f5.png")]
     assert all(p.exists() and p.stat().st_size > 50_000 for p in paths)
+
+
+def test_reuse_and_recorded_traffic_figures_are_written(tmp_path):
+    from PIL import Image
+
+    import robust
+
+    s = robust.summarise(robust.reuse_runs([1, 2], groups=50), ["markers", "reused"])
+    rep = pd.DataFrame({"day": ["d1", "d1", "d2", "d2"], "marker_bits": [16, 64, 16, 64],
+                        "false_links": [900, 0, 700, 0], "false_link_bound": [2000.0, 1e-9, 1800.0, 1e-9],
+                        "recorded_sessions_blocked": [1500, 0, 1300, 0]})
+    base = pd.DataFrame({"day": ["d1", "d2"], "address_recorded_sessions_blocked": [40000, 52000],
+                         "similarity_recorded_sessions_blocked_floor": [9000, 11000]})
+    paths = [figures.fig_reuse(s, 30, tmp_path / "f9.png"), figures.fig_recorded(rep, base, tmp_path / "f10.png")]
+    for p in paths:
+        assert p.exists() and p.stat().st_size > 50_000
+        with Image.open(p) as im:
+            assert min(im.info["dpi"]) > 599 and im.size[0] / 600 <= 7.3

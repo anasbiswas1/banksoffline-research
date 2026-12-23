@@ -183,3 +183,62 @@ Module src/repeat.py. Outputs: reports/05_repeat_by_seed.csv, 05_repeat_summary.
 05_sweep_summary.csv, 05_scale_by_seed.csv, 05_scale_summary.csv, 05_repeat_runs.json; figures/F4_detector_results.png
 and F5_marker_length.png. Module map now: config, evidence, regulation, ranking, figures, detector, traffic, evaluate,
 coverage, repeat.
+
+## Amendment 12 (notebook 06): partial reuse and recorded traffic
+
+Notebooks 02 and 05 scored cooperating sessions that reuse a hidden marker outright, on generated traffic. Two
+questions were left open: what happens when a group reuses only part of what its first session collected, and what the
+rule costs on recorded traffic.
+
+Partial reuse (src/robust.py). A page shows L real links and J markers that a client working from the raw page cannot
+tell apart. If a second session asks for n of the L + J addresses, the chance that the two sessions are linked is
+1 - C(L, n) / C(L + J, n). A client that recognises k of the markers faces the same formula with J - k markers. A
+client that recognises every marker, which in practice means one that renders each page as a browser does and passes
+on only what is visibly shown, is not linked by this rule. That is a stated limit of D8; D1 to D7 are the controls
+that stand in such a client's way. The simulation runs 200 pairs per setting over 20 seeds with L = 30.
+
+Recorded traffic (src/reallog.py). The public access log of an online store (Zaker, "Online Shopping Store - Web
+Server Logs", Harvard Dataverse, 2019, doi:10.7910/DVN/3QBYB5; five days) is replayed day by day. Harvard Dataverse
+was unavailable on 23 December 2026, so the file is fetched from the public copy on Kaggle
+(eliasdabbas/web-server-access-logs); its size, line count and SHA-256 are recorded in reports/06_robustness.json so
+that the copy can be checked against the original deposit. Requests are grouped into sessions by address and user
+agent with a 30-minute gap. Addresses are replaced by counters while the log is read; no address, user agent or log
+line is written to the repository, only counts.
+
+The recorded pages carried no markers, so the replay adds them under assumptions chosen against the rule: every
+recorded session is served markers; every request the server answered with 404 counts as a random guess into the
+marker space; every client whose user agent names a crawler, a monitor or a script library, and that fetched a page,
+reads all the markers of its own session; all markers count as issued before the first guess. Search-engine crawlers
+are allowlisted by the name in their user agent, standing in for the reverse lookup a deployment would use (the
+reverse-lookup file that comes with the Kaggle copy resolves 5,819 of 258,445 addresses, too few to use). The
+cooperating groups of the generated mix (25 pairs and 8 groups of five, each session on a fresh address) are added to
+every day, and the unchanged detector code is run at 16, 24, 32, 48 and 64-bit markers.
+
+The two blunt alternatives are scored on the same days. Linking by shared address blocks every session on an address
+that carries two or more devices; this equals the blocked set of detector.run_ip and is computed without listing the
+pairs. For linking by similarity only a floor is computed: sessions with the same user agent and exactly the same set
+of pages, seen from two or more addresses. The detector's similarity baseline links all of these and more.
+
+Figure labels corrected in this notebook: F1 (webshells, the spelling of the evidence base), F3 (the framework header
+no longer crosses the divider), F4 and F5 (the axis reads honest sessions wrongly blocked, which is what the measure
+counts), F8 (marker). New figures: F9 partial reuse, F10 recorded traffic.
+
+Modules src/robust.py and src/reallog.py. Outputs: reports/06_reuse_by_seed.csv, 06_reuse_summary.csv,
+06_recognised_summary.csv, 06_markers_needed.csv, 06_log_profile.csv, 06_log_replay.csv, 06_log_replay_summary.csv,
+06_log_baselines.csv, 06_robustness.json; figures F1, F3, F4, F5, F8, F9 and F10. Module map now: config, evidence,
+regulation, ranking, figures, detector, traffic, evaluate, coverage, repeat, robust, reallog.
+
+Results of notebook 06, written by the notebook from its own run. Partial reuse, 30 real links and 6 markers per page:
+a second session that reuses 1, 5, 10 or 20 of the first session's addresses is linked in 0.17, 0.62, 0.88 and 1.00 of
+pairs (closed form 0.17, 0.62, 0.88, 1.00); the largest gap between simulation and closed form over all settings is
+0.016, and the rule made 0 links between different pairs. A pair that recognises every marker is linked in 0.00 of
+cases, as stated above.
+
+Recorded traffic: 10,365,152 lines (0 not parsed), 357,825 sessions from 258,606 addresses over 5 days; 10.1% of
+sessions come from clients that say they are automated, and 16.9% of browser sessions come from an address that
+carried two or more devices that day. At 64-bit markers the rule linked every added group on every day (lowest recall
+1.00, lowest precision 1.00), made 0 false links on its worst day and blocked 0 recorded sessions on its worst day.
+False links per day, mean (bound): 16 bits 40543.6 (5.07e+04); 24 bits 793.6 (1.3e+03); 32 bits 2.2 (5.1); 48 bits 0.0
+(7.77e-05); 64 bits 0.0 (1.19e-09). Marker lengths with no false link on any recorded day: [48, 64]. Linking by shared
+address blocked 10,974 recorded sessions per day (10,180 to 11,842; 15.3% of all recorded sessions) and linked none of
+the added groups; linking by similarity blocked at least 3,930 per day (3,424 to 4,288; 5.5%).

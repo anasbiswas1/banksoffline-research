@@ -1,0 +1,277 @@
+{
+  "partial_reuse": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "pairs_per_setting": 200,
+    "real_links_per_page": 30,
+    "linked_share_at_6_markers": {
+      "1": {
+        "simulated_mean": 0.1675,
+        "lowest_run": 0.1,
+        "highest_run": 0.21,
+        "closed_form": 0.1667
+      },
+      "2": {
+        "simulated_mean": 0.3235,
+        "lowest_run": 0.235,
+        "highest_run": 0.385,
+        "closed_form": 0.3095
+      },
+      "3": {
+        "simulated_mean": 0.4235,
+        "lowest_run": 0.315,
+        "highest_run": 0.47,
+        "closed_form": 0.4314
+      },
+      "5": {
+        "simulated_mean": 0.6152,
+        "lowest_run": 0.55,
+        "highest_run": 0.665,
+        "closed_form": 0.622
+      },
+      "10": {
+        "simulated_mean": 0.8768,
+        "lowest_run": 0.825,
+        "highest_run": 0.92,
+        "closed_form": 0.8818
+      },
+      "20": {
+        "simulated_mean": 0.9968,
+        "lowest_run": 0.985,
+        "highest_run": 1.0,
+        "closed_form": 0.9959
+      }
+    },
+    "largest_gap_between_simulation_and_closed_form": 0.0159,
+    "links_between_different_pairs": 0,
+    "linked_share_by_markers_recognised_at_10_reused": {
+      "0": 0.8768,
+      "2": 0.7752,
+      "4": 0.5365,
+      "5": 0.3228,
+      "6": 0.0
+    },
+    "markers_needed_for_0.95": [
+      {
+        "real_links": 15,
+        "reused": 3,
+        "target": 0.95,
+        "markers_needed": 24
+      },
+      {
+        "real_links": 15,
+        "reused": 5,
+        "target": 0.95,
+        "markers_needed": 11
+      },
+      {
+        "real_links": 15,
+        "reused": 10,
+        "target": 0.95,
+        "markers_needed": 4
+      },
+      {
+        "real_links": 15,
+        "reused": 20,
+        "target": 0.95,
+        "markers_needed": 1
+      },
+      {
+        "real_links": 30,
+        "reused": 3,
+        "target": 0.95,
+        "markers_needed": 50
+      },
+      {
+        "real_links": 30,
+        "reused": 5,
+        "target": 0.95,
+        "markers_needed": 23
+      },
+      {
+        "real_links": 30,
+        "reused": 10,
+        "target": 0.95,
+        "markers_needed": 9
+      },
+      {
+        "real_links": 30,
+        "reused": 20,
+        "target": 0.95,
+        "markers_needed": 4
+      },
+      {
+        "real_links": 60,
+        "reused": 3,
+        "target": 0.95,
+        "markers_needed": 102
+      },
+      {
+        "real_links": 60,
+        "reused": 5,
+        "target": 0.95,
+        "markers_needed": 48
+      },
+      {
+        "real_links": 60,
+        "reused": 10,
+        "target": 0.95,
+        "markers_needed": 20
+      },
+      {
+        "real_links": 60,
+        "reused": 20,
+        "target": 0.95,
+        "markers_needed": 9
+      }
+    ]
+  },
+  "recorded_log": {
+    "source": "Zaker, Online Shopping Store - Web Server Logs, Harvard Dataverse, 2019, doi:10.7910/DVN/3QBYB5",
+    "fetched_from": "kaggle.com/datasets/eliasdabbas/web-server-access-logs",
+    "bytes": 3502440823,
+    "sha256": "552fedf1865952f600d72675d88000c63162d63f080e52f667282bb689d75112",
+    "lines": 10365152,
+    "unparsed": 0,
+    "addresses": 258606,
+    "user_agents": 28344,
+    "sessions": 357825,
+    "requests_by_day": {
+      "2019-01-22": 2160924,
+      "2019-01-23": 2328564,
+      "2019-01-24": 1857857,
+      "2019-01-25": 1843310,
+      "2019-01-26": 2174497
+    },
+    "answered_404": 105011,
+    "session_gap_seconds": 1800,
+    "markers_per_session": 6,
+    "days_replayed": [
+      "2019-01-22",
+      "2019-01-23",
+      "2019-01-24",
+      "2019-01-25",
+      "2019-01-26"
+    ],
+    "per_day": {
+      "sessions_mean": 71565.0,
+      "automated_share_of_sessions": 0.1006,
+      "crawler_share_of_sessions": 0.026,
+      "requests_answered_404_mean": 21002.2,
+      "share_of_browser_sessions_on_a_shared_address": 0.1687,
+      "share_on_a_shared_address_lowest_day": 0.1554,
+      "share_on_a_shared_address_highest_day": 0.1825,
+      "most_devices_on_one_address": 19
+    },
+    "marker_rule": {
+      "16": {
+        "recall_lowest_day": 0.4667,
+        "precision_lowest_day": 0.0,
+        "false_links_per_day_mean": 40543.6,
+        "false_links_highest_day": 47809,
+        "false_link_bound_per_day_mean": 50742.4,
+        "recorded_sessions_blocked_per_day_mean": 23168.6,
+        "recorded_sessions_blocked_highest_day": 25211,
+        "browser_sessions_blocked_highest_day": 19211
+      },
+      "24": {
+        "recall_lowest_day": 0.9619,
+        "precision_lowest_day": 0.0916,
+        "false_links_per_day_mean": 793.6,
+        "false_links_highest_day": 909,
+        "false_link_bound_per_day_mean": 1304.3967465877533,
+        "recorded_sessions_blocked_per_day_mean": 1509.4,
+        "recorded_sessions_blocked_highest_day": 1723,
+        "browser_sessions_blocked_highest_day": 1226
+      },
+      "32": {
+        "recall_lowest_day": 1.0,
+        "precision_lowest_day": 0.9633,
+        "false_links_per_day_mean": 2.2,
+        "false_links_highest_day": 4,
+        "false_link_bound_per_day_mean": 5.0952997913584115,
+        "recorded_sessions_blocked_per_day_mean": 4.4,
+        "recorded_sessions_blocked_highest_day": 8,
+        "browser_sessions_blocked_highest_day": 7
+      },
+      "48": {
+        "recall_lowest_day": 1.0,
+        "precision_lowest_day": 1.0,
+        "false_links_per_day_mean": 0.0,
+        "false_links_highest_day": 0,
+        "false_link_bound_per_day_mean": 7.774810472653826e-05,
+        "recorded_sessions_blocked_per_day_mean": 0.0,
+        "recorded_sessions_blocked_highest_day": 0,
+        "browser_sessions_blocked_highest_day": 0
+      },
+      "64": {
+        "recall_lowest_day": 1.0,
+        "precision_lowest_day": 1.0,
+        "false_links_per_day_mean": 0.0,
+        "false_links_highest_day": 0,
+        "false_link_bound_per_day_mean": 1.1863419300314066e-09,
+        "recorded_sessions_blocked_per_day_mean": 0.0,
+        "recorded_sessions_blocked_highest_day": 0,
+        "browser_sessions_blocked_highest_day": 0
+      }
+    },
+    "bits_with_no_false_link_on_any_day": [
+      48,
+      64
+    ],
+    "flagged_for_review_per_day_mean_64_bits": 4947.2,
+    "shared_address_linking": {
+      "recorded_sessions_blocked_per_day_mean": 10973.8,
+      "lowest_day": 10180,
+      "highest_day": 11842,
+      "browser_sessions_blocked_per_day_mean": 10884.0,
+      "share_of_recorded_sessions": 0.1533,
+      "added_groups_linked": 0
+    },
+    "similarity_linking_floor": {
+      "recorded_sessions_blocked_per_day_mean": 3930.0,
+      "lowest_day": 3424,
+      "highest_day": 4288,
+      "share_of_recorded_sessions": 0.0549
+    }
+  },
+  "figures": [
+    "F1_incident_timeline.png",
+    "F3_guideline_map.png",
+    "F4_detector_results.png",
+    "F5_marker_length.png",
+    "F8_marker_mechanism.png",
+    "F9_partial_reuse.png",
+    "F10_recorded_traffic.png"
+  ],
+  "outputs": [
+    "reports/06_reuse_by_seed.csv",
+    "reports/06_reuse_summary.csv",
+    "reports/06_recognised_summary.csv",
+    "reports/06_markers_needed.csv",
+    "reports/06_log_profile.csv",
+    "reports/06_log_replay.csv",
+    "reports/06_log_replay_summary.csv",
+    "reports/06_log_baselines.csv"
+  ]
+}

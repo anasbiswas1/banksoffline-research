@@ -1,0 +1,6 @@
+day,sessions,address_recorded_sessions_blocked,address_browser_sessions_blocked,similarity_recorded_sessions_blocked_floor,similarity_browser_sessions_blocked_floor
+2019-01-22,72315,11514,11469,3904,3848
+2019-01-23,76632,11842,11739,4286,4241
+2019-01-24,71419,10351,10236,3424,3364
+2019-01-25,75368,10982,10883,3748,3707
+2019-01-26,62091,10180,10093,4288,4230

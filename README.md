@@ -7,8 +7,9 @@ of the reported attack stages to MITRE ATT&CK, the defence controls D1 to D8 che
 Guideline on ICT Security v4.0 and Cybersecurity Framework v1.0, a traffic study of the selective-response detector
 (D8) and an analytical coverage model of the framework.
 
-The detector is measured on generated request logs. The repository holds no deliberately weak target, no exploitation
-and no attack tooling, and no real bank, government or third-party system is touched.
+The detector is measured on generated request logs and on a replay of a public web server log (an online store, five
+days), which is downloaded when the notebook runs and is not stored here. The repository holds no deliberately weak
+target, no exploitation and no attack tooling, and no real bank, government or third-party system is touched.
 
 ## Notebooks
 - `00_setup` repository and evidence base
@@ -18,6 +19,8 @@ and no attack tooling, and no real bank, government or third-party system is tou
 - `03_coverage_model` coverage of the framework by stage, chain, technique and rulebook element
 - `04_figures` figures F3 to F8
 - `05_repeat_runs` the detector study over 20 seeds and on larger traffic; F4 and F5 redrawn from it
+- `06_robustness` cooperating sessions that reuse only part of what they collect, the rule replayed on a public web
+  server log, figures F9 and F10
 
 ## Layout
 - `notebooks/` numbered, independently runnable; each ends with the standard commit cell

@@ -1,0 +1,6 @@
+marker_bits,days,recall_min,precision_min,false_links_mean,false_links_max,false_link_bound_mean,recorded_sessions_blocked_mean,recorded_sessions_blocked_max,browser_sessions_blocked_mean,browser_sessions_blocked_max,sessions_mean,markers_issued_mean,requests_into_marker_space_mean
+16,5,0.4667,0.0,40543.6,47809,50742.4,23168.6,25211,18375.2,19211,71565.0,429930.0,50742.4
+24,5,0.9619,0.0916,793.6,909,1304.3967465877533,1509.4,1723,1119.4,1226,71565.0,429930.0,50742.4
+32,5,1.0,0.9633,2.2,4,5.0952997913584115,4.4,8,3.4,7,71565.0,429930.0,50742.4
+48,5,1.0,1.0,0.0,0,7.774810472653826e-05,0.0,0,0.0,0,71565.0,429930.0,50742.4
+64,5,1.0,1.0,0.0,0,1.1863419300314066e-09,0.0,0,0.0,0,71565.0,429930.0,50742.4
